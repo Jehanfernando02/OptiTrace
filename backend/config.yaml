@@ -1,0 +1,83 @@
+# =============================================================================
+# OptiTrace Configuration  — v1.0.0
+# Single source of truth for all pipeline stages.
+# CLI flags always override these defaults.
+# =============================================================================
+
+optitrace:
+  version: "1.0.0"
+  seed: 42
+
+# ── Pipeline defaults ─────────────────────────────────────────────────────────
+pipeline:
+  default_budget: 49        # 70 % of max (pre-registered operating point)
+  max_budget: 70            # 10 services × deep(7)
+
+# ── Tier cost model ───────────────────────────────────────────────────────────
+# DEVIATION: Deep was initially costed at 3 u (scope v0); changed to 7 u after
+# tier-freeze review to reflect full distributed-tracing overhead (v1 → recorded).
+tier_costs:
+  basic: 1
+  medium: 2
+  deep: 7
+
+# ── Metric groups (7 non-overlapping per service) ─────────────────────────────
+metric_groups: [latency, latency_p50, latency_p90, cpu, memory, load, error]
+
+# ── RCA engines ───────────────────────────────────────────────────────────────
+rca:
+  primary: baro
+  secondary: corrgraph
+
+# ── Target system ─────────────────────────────────────────────────────────────
+system:
+  name: testbed2
+  n_services: 10
+  fault_types: [cpu, delay, loss]
+  n_repeats: 10
+  truth_file: testbed/truth/env2_truth.json
+  compose_file: testbed/docker-compose.yml
+
+# ── Engineer-confirmed floors (Stage 1) ───────────────────────────────────────
+floors:
+  api-gateway:          deep
+  order-service:        deep
+  payment-service:      deep
+  restaurant-service:   medium
+  user-service:         medium
+  delivery-service:     medium
+  rider-service:        medium
+  analytics-service:    medium
+  menu-service:         basic
+  notification-service: basic
+
+# ── Measured diagnostic values from E1 replay (300 incidents) ────────────────
+measured_dv:
+  payment-service:      {deep: 0.104, medium: 0.095, basic: 0.0}
+  order-service:        {deep: 0.091, medium: 0.088, basic: 0.0}
+  user-service:         {deep: 0.062, medium: 0.048, basic: 0.0}
+  delivery-service:     {deep: 0.058, medium: 0.040, basic: 0.0}
+  api-gateway:          {deep: 0.045, medium: 0.042, basic: 0.0}
+  notification-service: {deep: 0.024, medium: 0.015, basic: 0.0}
+  rider-service:        {deep: 0.025, medium: 0.022, basic: 0.0}
+  analytics-service:    {deep: 0.028, medium: 0.030, basic: 0.0}
+  restaurant-service:   {deep: 0.031, medium: 0.035, basic: 0.0}
+  menu-service:         {deep: 0.015, medium: 0.012, basic: 0.0}
+
+# ── File paths (relative to project root) ────────────────────────────────────
+paths:
+  results_dir:    data/results
+  stage0_cache:   data/stage0/env2_extracted.json
+  manifest:       data/results/E1_collection_manifest.json
+  cell_dvs:       data/results/E1_cell_diagnostic_values.csv
+  monitoring_plan: data/results/final_monitoring_plan_testbed2.json
+
+# ── Decision gate (pre-registered) ───────────────────────────────────────────
+decision_gate:
+  required_margin_mrr: 0.05
+  result: tie
+  note: >
+    At standard budget (70 %), knapsack tied fixed_latency_cpu (CI spans 0).
+    At tight budget (20 %) and LOO split, knapsack wins by +0.066 MRR.
+    Tie is an honest, pre-registered outcome.
+

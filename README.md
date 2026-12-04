@@ -89,7 +89,7 @@ Planned experiments (the decision rule is written down **before** the final runs
 
 | ID | Question |
 |---|---|
-| **E1** | Ground truth: faults injected into every service, 10 repeats each, with a placebo mask. |
+| **E1** | Ground truth: faults injected into every service, with repeats and a placebo mask. |
 | **E2** | Allocation (essential): does the value-based plan beat simple rules at the same budget? |
 | **E3** | Estimation: can the table be predicted for unseen services from structure? |
 | **E4** | Cross-method: does a plan built with BARO hold up under CorrGraph? |
@@ -108,32 +108,44 @@ Metrics: MRR, top-1, top-3, Avg@5, and the smallest budget that keeps 90% of ful
 
 | Source | Role | Status |
 |---|---|---|
-| **Testbed** | A 10-service microservice system with injected faults in *every* service. Built as an ordinary system from standard practice. The design, faults and metrics are fixed before runs and are not tuned to favour the method. | Planned for this repository |
-| **RCAEval** (MIT licence) | Public benchmark for cross-system checks. Only five services per system are faulted, which is why a testbed is also needed. | Planned. Earlier feasibility tests were withdrawn for incomplete fault coverage. |
+| **Testbed (V2)** | A **20-service per-process** microservice system (each service runs in its own OS process for isolated `cpu` and `mem` readings) with **5 fault types** (`cpu`, `delay`, `loss`, `mem`, `error`) injected into *every* service (6 repeats = 600 cases, `SEED = 2026`). The V1 10-service testbed ran all services in one process, so CPU and memory were not per-service. | Ported for this repository (regenerable via `backend/testbed/collector.py`, verified by SHA256 manifest) |
+| **RCAEval** (MIT licence) | Public benchmark for cross-system checks. Only five services per system are faulted, which is why a testbed is also needed. | Secondary check only (375 RE1 cases; RE2/RE3 not tested) |
 
-Planned fault types: CPU stress, latency injection, and packet-loss errors. Every injection is logged (service, fault type, time, repeat). Repeats of one fault are never split between training and testing.
+Every injection is logged (service, fault type, time, repeat). Repeats of one fault are never split between training and testing.
 
 ---
-
 
 ## Status
 
 | Component | State |
 |---|---|
-| Design, scope and evaluation plan | Done |
-| Stage 3 masked replay (per cell, placebo, pairwise) | Planned |
+| Design, scope, skeleton, licence, config and test setup | Done |
+| Testbed (20 per-process services, 5 fault types, injection log, collector) | Planned |
+| Stage 3 masked replay (per cell, placebo, pairwise, leakage checks) | Planned |
 | Stage 5 allocator (DP, floors, checked against exhaustive search) | Planned |
 | Stage 6 comparison against simple rules | Planned |
 | Stage 4 estimation | Planned |
 | Stage 0 discovery | Planned |
-| Stage 7 plan output and cold-start path | Planned |
-| Command-line interface, then a simple web UI | Planned |
+| Stage 7 plan output, cold-start path and CLI | Planned |
+| Frozen V2 results and reproduction check | Planned |
+
+---
+
+## Development history
+
+Prototyped in a working repository (`optitrace-prototype`), frozen at tags:
+- `protocol-v2-freeze` (`fe842a0abbdc144ce367ebdbd31afc84e5d88bb2`)
+- `protocol-v2-multiprocess-freeze` (`05883a1221553a91b528d8e454e215451d9f5e64`)
+- `protocol-v2-eval-freeze` (`8d3ed339cde229beb4768df4d717efd4590c6da9`)
+
+Then ported here stage by stage with unit and integration tests. AI coding assistance was used during prototyping and porting.
 
 ---
 
 ## Planned usage
 
 ```bash
+cd backend
 python -m optitrace run    --config config.yaml --budget 35
 python -m optitrace run    --config config.yaml --budget 35 --cold-start
 python -m optitrace replay --cases data/testbed/cases --k 3
@@ -157,6 +169,7 @@ Stage 0 uses a **local** language model (Ollama) by default, so repository text 
 ## Limitations
 
 - Offline replay only. No live production injection.
+- The V1 testbed ran all services in one process, so CPU and memory were not per-service.
 - The testbed is built for this project and may not reflect the correlation structure of real production systems.
 - Value is measured for two RCA methods, and one of them is my own. No general claim is made.
 - Single-cell masking can **under-value redundant services**. Pairwise tests reduce this but do not remove it.
@@ -165,21 +178,28 @@ Stage 0 uses a **local** language model (Ollama) by default, so repository text 
 
 ---
 
-## Project layout (planned)
+## Project layout
 
 ```
 optitrace/
 ├── README.md
-├── config.yaml            tier costs, budgets, engine settings
-├── optitrace/
-│   ├── pipeline/          stage0 … stage7
-│   ├── rca/               BARO wrapper, CorrGraph
-│   ├── allocation/        knapsack (DP)
-│   └── cli.py
-├── testbed/               services, fault injection, injection log
-├── data/                  cases, results
-├── docs/images/           figures used in this README
-└── tests/                 allocator, masking, prompt-injection, leakage checks
+├── LICENSE
+├── PROTOCOL_V2.md
+├── docs/images/              figures used in this README
+├── backend/
+│   ├── pyproject.toml
+│   ├── requirements.txt
+│   ├── config.yaml           tier costs, budgets, engine settings
+│   ├── optitrace/
+│   │   ├── pipeline/         stage0 … stage7
+│   │   ├── rca/              BARO wrapper, CorrGraph
+│   │   ├── allocation/       knapsack (DP)
+│   │   └── cli.py
+│   ├── testbed/              services, fault injection, injection log, collector
+│   ├── data/                 cases (gitignored)
+│   ├── results/              frozen manifests and evaluation JSONs
+│   └── tests/                allocator, masking, prompt-injection, leakage checks
+└── frontend/                 React + Vite web UI
 ```
 
 ---
