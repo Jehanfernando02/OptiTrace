@@ -1,7 +1,17 @@
-"""Commit 2 tests: per-process OS isolation and 20-service collector."""
+"""Commit 2 tests: 20-service topology, fault definitions, and per-process OS isolation."""
 import time
 import numpy as np
+
+from testbed.collector import CALL_EDGES_20, FAULT_TYPES, SEED, SERVICES_20, SERVICE_NAMES_20
 from testbed.harness import TestbedManager
+
+
+def test_20_service_spec_and_faults():
+    assert len(SERVICES_20) == 20
+    assert len(set(SERVICE_NAMES_20)) == 20
+    assert len(CALL_EDGES_20) == 20
+    assert FAULT_TYPES == ["cpu", "delay", "loss", "mem", "error"]
+    assert SEED == 2026
 
 
 def test_per_process_cpu_mem_isolation():

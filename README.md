@@ -120,7 +120,7 @@ Every injection is logged (service, fault type, time, repeat). Repeats of one fa
 | Component | State |
 |---|---|
 | Design, scope, skeleton, licence, config and test setup | Done |
-| Testbed (20 per-process services, 5 fault types, injection log, collector) | Planned |
+| Testbed (20 per-process services, 5 fault types, injection log, collector) | Done |
 | Stage 3 masked replay (per cell, placebo, pairwise, leakage checks) | Planned |
 | Stage 5 allocator (DP, floors, checked against exhaustive search) | Planned |
 | Stage 6 comparison against simple rules | Planned |
