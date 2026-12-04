@@ -115,33 +115,6 @@ Every injection is logged (service, fault type, time, repeat). Repeats of one fa
 
 ---
 
-## Status
-
-| Component | State |
-|---|---|
-| Design, scope, skeleton, licence, config and test setup | Done |
-| Testbed (20 per-process services, 5 fault types, injection log, collector) | Done |
-| Stage 3 masked replay (per cell, placebo, pairwise, leakage checks) | Planned |
-| Stage 5 allocator (DP, floors, checked against exhaustive search) | Planned |
-| Stage 6 comparison against simple rules | Planned |
-| Stage 4 estimation | Planned |
-| Stage 0 discovery | Planned |
-| Stage 7 plan output, cold-start path and CLI | Planned |
-| Frozen V2 results and reproduction check | Planned |
-
----
-
-## Development history
-
-Prototyped in a working repository (`optitrace-prototype`), frozen at tags:
-- `protocol-v2-freeze` (`fe842a0abbdc144ce367ebdbd31afc84e5d88bb2`)
-- `protocol-v2-multiprocess-freeze` (`05883a1221553a91b528d8e454e215451d9f5e64`)
-- `protocol-v2-eval-freeze` (`8d3ed339cde229beb4768df4d717efd4590c6da9`)
-
-Then ported here stage by stage with unit and integration tests. AI coding assistance was used during prototyping and porting.
-
----
-
 ## Planned usage
 
 ```bash
