@@ -115,6 +115,19 @@ Every injection is logged (service, fault type, time, repeat). Repeats of one fa
 
 ---
 
+## Preliminary results
+
+**No pre-registered gate (+0.05 MRR over the best simple rule) was met.**
+
+- **V1 (10 services, shared process):** tie, +0.024 vs fixed latency-and-CPU, 95% CI [-0.005, +0.055], p_holm 0.219.
+- **V2 (20 services, `SEED = 2026`):** tie. The V2 run first appeared to pass (+0.0683, p_holm 0.0009), but that was caused by a baseline implementation error (two ordering flags swapped between `fixed_latency_cpu` and `criticality_only`). It was found in an audit and corrected. Corrected result: `v2_direct_dp` 0.5105 vs `fixed_latency_cpu` 0.5115, delta -0.0010, p_holm 1.0. Both the original and corrected outputs are kept; see `DEVIATIONS_LOG.md` in the prototype repository.
+- **V3 (fresh `SEED = 3026`, same generator):** the pre-registered BARO + CorrGraph blend lost to the best simple rule. Unblended BARO was not significantly different.
+- **Tight budgets (26u, 36u):** point estimates favour replay, but none of 10 comparisons survive Holm correction. Exploratory only, not a result.
+
+`SEED = 2026` and `SEED = 3026` are two seeds of one synthetic generator, not two independent systems.
+
+---
+
 ## Status
 
 | Component | State |
@@ -125,7 +138,7 @@ Every injection is logged (service, fault type, time, repeat). Repeats of one fa
 | Stage 5 allocator (DP, floors, checked against exhaustive search) | Planned |
 | Stage 6 comparison against simple rules | Planned |
 | Stage 4 estimation | Planned |
-| Stage 0 discovery | Planned |
+| Stage 0 discovery | Done |
 | Stage 7 plan output, cold-start path and CLI | Planned |
 | Frozen V2 results and reproduction check | Planned |
 
