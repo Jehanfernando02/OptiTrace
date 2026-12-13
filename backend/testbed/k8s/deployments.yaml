@@ -1,0 +1,475 @@
+# QuickBite Kubernetes Manifests
+# Cloud-style deployment: Deployments + Services + Ingress
+# DELIBERATE IMPERFECTION: analytics-service uses port 9009 here vs 8009 in docker-compose
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: api-gateway
+    tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      component: api-gateway
+  template:
+    metadata:
+      labels:
+        app: quickbite
+        component: api-gateway
+    spec:
+      containers:
+      - name: api-gateway
+        image: quickbite/api-gateway:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: PORT
+          value: "8000"
+        - name: ORDER_SERVICE_URL
+          value: "http://order-service:8001"
+        - name: USER_SERVICE_URL
+          value: "http://user-service:8004"
+        - name: RESTAURANT_SERVICE_URL
+          value: "http://restaurant-service:8002"
+        - name: MENU_SERVICE_URL
+          value: "http://menu-service:8003"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+  namespace: quickbite
+spec:
+  type: LoadBalancer
+  selector:
+    component: api-gateway
+  ports:
+  - port: 80
+    targetPort: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: quickbite-ingress
+  namespace: quickbite
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: quickbite.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: api-gateway
+            port:
+              number: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: order-service
+    tier: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      component: order-service
+  template:
+    metadata:
+      labels:
+        component: order-service
+    spec:
+      containers:
+      - name: order-service
+        image: quickbite/order-service:latest
+        ports:
+        - containerPort: 8001
+        env:
+        - name: PORT
+          value: "8001"
+        - name: PAYMENT_SERVICE_URL
+          value: "http://payment-service:8005"
+        - name: NOTIFICATION_SERVICE_URL
+          value: "http://notification-service:8006"
+        - name: DELIVERY_SERVICE_URL
+          value: "http://delivery-service:8007"
+        - name: MENU_SERVICE_URL
+          value: "http://menu-service:8003"
+        - name: DB_HOST
+          value: "orders-db"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: quickbite
+spec:
+  selector:
+    component: order-service
+  ports:
+  - port: 8001
+    targetPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: payment-service
+    tier: backend
+    sensitivity: financial
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      component: payment-service
+  template:
+    metadata:
+      labels:
+        component: payment-service
+        sensitivity: financial
+    spec:
+      containers:
+      - name: payment-service
+        image: quickbite/payment-service:latest
+        ports:
+        - containerPort: 8005
+        env:
+        - name: PORT
+          value: "8005"
+        - name: DB_HOST
+          value: "payments-db"
+        - name: PAYMENT_GATEWAY_URL
+          value: "https://gateway.stripe.example.com"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-service
+  namespace: quickbite
+spec:
+  selector:
+    component: payment-service
+  ports:
+  - port: 8005
+    targetPort: 8005
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restaurant-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: restaurant-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      component: restaurant-service
+  template:
+    metadata:
+      labels:
+        component: restaurant-service
+    spec:
+      containers:
+      - name: restaurant-service
+        image: quickbite/restaurant-service:latest
+        ports:
+        - containerPort: 8002
+        env:
+        - name: PORT
+          value: "8002"
+        - name: DB_HOST
+          value: "restaurant-db"
+        - name: CACHE_HOST
+          value: "redis"
+        - name: ANALYTICS_SERVICE_URL
+          value: "http://analytics-service:9009"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restaurant-service
+  namespace: quickbite
+spec:
+  selector:
+    component: restaurant-service
+  ports:
+  - port: 8002
+    targetPort: 8002
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: menu-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: menu-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: menu-service
+  template:
+    metadata:
+      labels:
+        component: menu-service
+    spec:
+      containers:
+      - name: menu-service
+        image: quickbite/menu-service:latest
+        ports:
+        - containerPort: 8003
+        env:
+        - name: PORT
+          value: "8003"
+        - name: DB_HOST
+          value: "menu-db"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: menu-service
+  namespace: quickbite
+spec:
+  selector:
+    component: menu-service
+  ports:
+  - port: 8003
+    targetPort: 8003
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: user-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      component: user-service
+  template:
+    metadata:
+      labels:
+        component: user-service
+    spec:
+      containers:
+      - name: user-service
+        image: quickbite/user-service:latest
+        ports:
+        - containerPort: 8004
+        env:
+        - name: PORT
+          value: "8004"
+        - name: DB_HOST
+          value: "users-db"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: quickbite
+spec:
+  selector:
+    component: user-service
+  ports:
+  - port: 8004
+    targetPort: 8004
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: notification-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: notification-service
+  template:
+    metadata:
+      labels:
+        component: notification-service
+    spec:
+      containers:
+      - name: notification-service
+        image: quickbite/notification-service:latest
+        ports:
+        - containerPort: 8006
+        env:
+        - name: PORT
+          value: "8006"
+        - name: EMAIL_GATEWAY_URL
+          value: "https://api.sendgrid.example.com"
+        - name: SMS_GATEWAY_URL
+          value: "https://api.twilio.example.com"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-service
+  namespace: quickbite
+spec:
+  selector:
+    component: notification-service
+  ports:
+  - port: 8006
+    targetPort: 8006
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: delivery-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: delivery-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      component: delivery-service
+  template:
+    metadata:
+      labels:
+        component: delivery-service
+    spec:
+      containers:
+      - name: delivery-service
+        image: quickbite/delivery-service:latest
+        ports:
+        - containerPort: 8007
+        env:
+        - name: PORT
+          value: "8007"
+        - name: RIDER_SERVICE_URL
+          value: "http://rider-service:8008"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: delivery-service
+  namespace: quickbite
+spec:
+  selector:
+    component: delivery-service
+  ports:
+  - port: 8007
+    targetPort: 8007
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rider-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: rider-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      component: rider-service
+  template:
+    metadata:
+      labels:
+        component: rider-service
+    spec:
+      containers:
+      - name: rider-service
+        image: quickbite/rider-service:latest
+        ports:
+        - containerPort: 8008
+        env:
+        - name: PORT
+          value: "8008"
+        - name: DB_HOST
+          value: "riders-db"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rider-service
+  namespace: quickbite
+spec:
+  selector:
+    component: rider-service
+  ports:
+  - port: 8008
+    targetPort: 8008
+---
+# DELIBERATE IMPERFECTION: analytics-service exposes port 9009 here but 8009 in docker-compose
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-service
+  namespace: quickbite
+  labels:
+    app: quickbite
+    component: analytics-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: analytics-service
+  template:
+    metadata:
+      labels:
+        component: analytics-service
+    spec:
+      containers:
+      - name: analytics-service
+        image: quickbite/analytics-service:latest
+        ports:
+        - containerPort: 9009
+        env:
+        - name: PORT
+          value: "9009"
+        - name: DB_HOST
+          value: "analytics-db"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analytics-service
+  namespace: quickbite
+spec:
+  selector:
+    component: analytics-service
+  ports:
+  - port: 9009
+    targetPort: 9009
