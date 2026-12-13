@@ -1,0 +1,129 @@
+{
+  "_description": "Ground truth for testbed2 — hand-written by the FYP author. Used only for scoring Stage 0 extraction, not given to the agent.",
+  "_imperfections": {
+    "1": "restaurant-service → analytics-service edge exists only in code (not in docker-compose)",
+    "2": "README mentions review-service which no longer exists — stale edge",
+    "3": "analytics-service port conflicts: docker-compose=8009, k8s=9009",
+    "4": "menu-service has no criticality or tier declared anywhere in deploy files",
+    "5": "analytics-service is named misleadingly — it is primarily fraud detection, not just BI"
+  },
+  "services": [
+    {
+      "service_id": "api-gateway",
+      "business_role": "request routing and authentication gateway",
+      "criticality": "critical",
+      "minimum_monitoring_tier": "full",
+      "exposure": "internet-facing",
+      "stateful": false,
+      "owner": "platform-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "order-service",
+      "business_role": "order lifecycle management",
+      "criticality": "critical",
+      "minimum_monitoring_tier": "full",
+      "exposure": "internal",
+      "stateful": true,
+      "owner": "orders-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "restaurant-service",
+      "business_role": "restaurant onboarding and order acceptance",
+      "criticality": "high",
+      "minimum_monitoring_tier": "medium",
+      "exposure": "internal",
+      "stateful": true,
+      "owner": "catalogue-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "menu-service",
+      "business_role": "menu catalogue per restaurant",
+      "criticality": "medium",
+      "minimum_monitoring_tier": "basic",
+      "exposure": "internal",
+      "stateful": true,
+      "owner": "catalogue-team",
+      "environment": "production",
+      "_note": "criticality and tier cannot be derived from deploy files — must ask human"
+    },
+    {
+      "service_id": "user-service",
+      "business_role": "customer account management and authentication",
+      "criticality": "high",
+      "minimum_monitoring_tier": "medium",
+      "exposure": "internal",
+      "stateful": true,
+      "owner": "auth-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "payment-service",
+      "business_role": "payment processing (Stripe-backed, PCI-adjacent)",
+      "criticality": "critical",
+      "minimum_monitoring_tier": "full",
+      "exposure": "internal",
+      "stateful": true,
+      "owner": "payments-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "notification-service",
+      "business_role": "customer email and SMS notifications",
+      "criticality": "low",
+      "minimum_monitoring_tier": "basic",
+      "exposure": "internal",
+      "stateful": false,
+      "owner": "comms-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "delivery-service",
+      "business_role": "delivery assignment and tracking",
+      "criticality": "high",
+      "minimum_monitoring_tier": "medium",
+      "exposure": "internal",
+      "stateful": false,
+      "owner": "logistics-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "rider-service",
+      "business_role": "rider pool and availability management",
+      "criticality": "high",
+      "minimum_monitoring_tier": "medium",
+      "exposure": "internal",
+      "stateful": true,
+      "owner": "logistics-team",
+      "environment": "production"
+    },
+    {
+      "service_id": "analytics-service",
+      "business_role": "real-time fraud detection and business intelligence",
+      "criticality": "high",
+      "minimum_monitoring_tier": "medium",
+      "exposure": "internal",
+      "stateful": true,
+      "owner": "data-team",
+      "environment": "production",
+      "_note": "name is misleading — fraud detection is the primary function, not just reporting"
+    }
+  ],
+  "call_edges": [
+    ["api-gateway",        "order-service"],
+    ["api-gateway",        "user-service"],
+    ["api-gateway",        "restaurant-service"],
+    ["api-gateway",        "menu-service"],
+    ["order-service",      "payment-service"],
+    ["order-service",      "notification-service"],
+    ["order-service",      "delivery-service"],
+    ["order-service",      "menu-service"],
+    ["restaurant-service", "analytics-service"],
+    ["delivery-service",   "rider-service"]
+  ],
+  "_stale_edges_to_reject": [
+    ["api-gateway", "review-service"]
+  ]
+}
