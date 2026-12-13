@@ -1,0 +1,208 @@
+version: "3.9"
+
+# QuickBite Food Delivery Platform — docker-compose.yml (on-premise style)
+# NO metadata.json — all context must be extracted from these files.
+#
+# DELIBERATE IMPERFECTIONS (for Stage 0 testing):
+# 1. restaurant-service calls analytics-service in CODE but NOT declared here (code-only edge)
+# 2. README mentions a "review-service" that no longer exists here (stale README edge)
+# 3. analytics-service port is 8009 here but 9009 in Kubernetes (Compose vs K8s disagreement)
+# 4. menu-service has no description anywhere in deploy files (needs human)
+# 5. analytics-service is misleadingly named (actually fraud detection + BI)
+
+services:
+
+  api-gateway:
+    build: ./services/api-gateway
+    image: quickbite/api-gateway:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - ORDER_SERVICE_URL=http://order-service:8001
+      - USER_SERVICE_URL=http://user-service:8004
+      - RESTAURANT_SERVICE_URL=http://restaurant-service:8002
+      - MENU_SERVICE_URL=http://menu-service:8003
+    depends_on:
+      - order-service
+      - user-service
+      - restaurant-service
+      - menu-service
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.api.rule=Host(`quickbite.local`)"
+
+  order-service:
+    build: ./services/order-service
+    image: quickbite/order-service:latest
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+      - PAYMENT_SERVICE_URL=http://payment-service:8005
+      - NOTIFICATION_SERVICE_URL=http://notification-service:8006
+      - DELIVERY_SERVICE_URL=http://delivery-service:8007
+      - MENU_SERVICE_URL=http://menu-service:8003
+      - DB_HOST=orders-db
+      - DB_PORT=5432
+    depends_on:
+      - payment-service
+      - notification-service
+      - delivery-service
+      - menu-service
+      - orders-db
+
+  restaurant-service:
+    build: ./services/restaurant-service
+    image: quickbite/restaurant-service:latest
+    ports:
+      - "8002:8002"
+    environment:
+      - PORT=8002
+      - DB_HOST=restaurant-db
+      - CACHE_HOST=redis
+      # NOTE: ANALYTICS_SERVICE_URL is set in code but NOT declared here
+      # This is deliberate — creates a code-only edge for Stage 0 to discover from source
+    depends_on:
+      - restaurant-db
+      - redis
+
+  menu-service:
+    build: ./services/menu-service
+    image: quickbite/menu-service:latest
+    ports:
+      - "8003:8003"
+    environment:
+      - PORT=8003
+      - DB_HOST=menu-db
+    depends_on:
+      - menu-db
+
+  user-service:
+    build: ./services/user-service
+    image: quickbite/user-service:latest
+    ports:
+      - "8004:8004"
+    environment:
+      - PORT=8004
+      - DB_HOST=users-db
+      - DB_PORT=5432
+    depends_on:
+      - users-db
+
+  payment-service:
+    build: ./services/payment-service
+    image: quickbite/payment-service:latest
+    ports:
+      - "8005:8005"
+    environment:
+      - PORT=8005
+      - DB_HOST=payments-db
+      - DB_PORT=5432
+      - PAYMENT_GATEWAY_URL=https://gateway.stripe.example.com
+    depends_on:
+      - payments-db
+
+  notification-service:
+    build: ./services/notification-service
+    image: quickbite/notification-service:latest
+    ports:
+      - "8006:8006"
+    environment:
+      - PORT=8006
+      - EMAIL_GATEWAY_URL=https://api.sendgrid.example.com
+      - SMS_GATEWAY_URL=https://api.twilio.example.com
+
+  delivery-service:
+    build: ./services/delivery-service
+    image: quickbite/delivery-service:latest
+    ports:
+      - "8007:8007"
+    environment:
+      - PORT=8007
+      - RIDER_SERVICE_URL=http://rider-service:8008
+    depends_on:
+      - rider-service
+
+  rider-service:
+    build: ./services/rider-service
+    image: quickbite/rider-service:latest
+    ports:
+      - "8008:8008"
+    environment:
+      - PORT=8008
+      - DB_HOST=riders-db
+    depends_on:
+      - riders-db
+
+  analytics-service:
+    build: ./services/analytics-service
+    image: quickbite/analytics-service:latest
+    # DELIBERATE IMPERFECTION: port 8009 here vs 9009 in Kubernetes manifests
+    ports:
+      - "8009:8009"
+    environment:
+      - PORT=8009
+      - DB_HOST=analytics-db
+    depends_on:
+      - analytics-db
+
+  # ── Databases ──────────────────────────────────────────────────────────────
+  orders-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=orders
+      - POSTGRES_USER=quickbite
+      - POSTGRES_PASSWORD=changeme
+    volumes:
+      - orders_data:/var/lib/postgresql/data
+
+  restaurant-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=restaurants
+      - POSTGRES_USER=quickbite
+      - POSTGRES_PASSWORD=changeme
+
+  menu-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=menus
+      - POSTGRES_USER=quickbite
+      - POSTGRES_PASSWORD=changeme
+
+  users-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=users
+      - POSTGRES_USER=quickbite
+      - POSTGRES_PASSWORD=changeme
+
+  payments-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=payments
+      - POSTGRES_USER=quickbite
+      - POSTGRES_PASSWORD=changeme
+
+  riders-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=riders
+      - POSTGRES_USER=quickbite
+      - POSTGRES_PASSWORD=changeme
+
+  analytics-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=analytics
+      - POSTGRES_USER=quickbite
+      - POSTGRES_PASSWORD=changeme
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  orders_data:
