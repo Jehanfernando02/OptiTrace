@@ -139,6 +139,7 @@ Every injection is logged (service, fault type, time, repeat). Repeats of one fa
 | Stage 6 comparison against simple rules | Planned |
 | Stage 4 estimation | Planned |
 | Stage 0 discovery | Done |
+| Stage 1 floors and Stage 2 tiers | Done |
 | Stage 7 plan output, cold-start path and CLI | Planned |
 | Frozen V2 results and reproduction check | Planned |
 
