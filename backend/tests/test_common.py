@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from optitrace.common.data_io import cell_of, load_case_df, mask_cell, mask_to_tier
+from optitrace.common.data_io import cell_of, load_case_df, load_json, mask_cell, mask_to_tier, save_json
 from optitrace.common.metrics import (
     ac_at_k,
     avg_at_5,
@@ -66,3 +66,12 @@ def test_load_and_mask_cell_and_tier(tmp_path):
     tiered = mask_to_tier(loaded, {"payment-service": "medium"}, inject_step=2)
     assert list(tiered["payment-service_cpu"]) == [5.0, 5.0, 90.0, 90.0]
     assert list(tiered["payment-service_mem"]) == [100.0, 100.0, 100.0, 100.0]
+
+
+def test_json_io_and_empty_prefault_fallback(tmp_path):
+    out = save_json(tmp_path / "nested" / "res.json", {"mrr": 0.5})
+    assert load_json(out) == {"mrr": 0.5}
+
+    df = pd.DataFrame({"time": [5, 6], "svc_cpu": [10.0, 30.0]})
+    masked = mask_cell(df, "svc", "cpu", inject_time=0)
+    assert list(masked["svc_cpu"]) == [20.0, 20.0]
