@@ -17,3 +17,23 @@ TIER_GROUPS = {
     "medium": {"latency", "cpu"},
     "deep": set(METRIC_GROUPS),
 }
+
+
+def build_cell_table(services):
+    """One row per (service, metric group) cell, with the tiers that include it."""
+    rows = []
+    for svc in services:
+        for grp in METRIC_GROUPS:
+            rows.append({
+                "service": svc,
+                "group": grp,
+                "tier_basic": int(grp in TIER_GROUPS["basic"]),
+                "tier_medium": int(grp in TIER_GROUPS["medium"]),
+                "tier_deep": int(grp in TIER_GROUPS["deep"]),
+            })
+    return rows
+
+
+def max_budget(services):
+    """Cost of giving every service the deep tier."""
+    return len(services) * TIER_COSTS["deep"]
