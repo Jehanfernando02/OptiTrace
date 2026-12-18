@@ -1,4 +1,7 @@
 """RCA evaluation metrics and column helpers."""
+import random
+import statistics
+from collections import defaultdict
 
 SEED = 42
 
@@ -53,3 +56,39 @@ def compute_metrics(ranks, gt_svc):
         "ac3": ac_at_k(ranks, gt_svc, 3),
         "avg5": avg_at_5(ranks, gt_svc),
     }
+
+
+def clustered_bootstrap_ci(
+    per_case_vals,
+    combo_labels,
+    metric_fn=statistics.mean,
+    n=2000,
+    seed=SEED,
+    alpha=0.05,
+):
+    """
+    Resample whole (service, fault_type) clusters with replacement so repeats
+    of the same incident never masquerade as independent rows. Returns (lo, hi).
+    """
+    rng = random.Random(seed)
+    combos = sorted(set(combo_labels))
+    by_combo = defaultdict(list)
+    for val, lbl in zip(per_case_vals, combo_labels):
+        by_combo[lbl].append(val)
+
+    means = []
+    for _ in range(n):
+        drawn = rng.choices(combos, k=len(combos))
+        pooled = [v for c in drawn for v in by_combo[c]]
+        means.append(metric_fn(pooled))
+    means.sort()
+    lo_idx = max(0, int(alpha / 2 * n))
+    hi_idx = min(n - 1, int((1 - alpha / 2) * n))
+    return means[lo_idx], means[hi_idx]
+
+
+def loo_service_splits(cases):
+    """Yield (held_out_service, train_cases, test_cases) keeping all repeats together."""
+    services = sorted({c["gt"] for c in cases})
+    for svc in services:
+        yield svc, [c for c in cases if c["gt"] != svc], [c for c in cases if c["gt"] == svc]
