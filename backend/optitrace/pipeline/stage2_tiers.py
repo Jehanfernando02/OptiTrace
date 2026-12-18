@@ -18,6 +18,12 @@ TIER_GROUPS = {
     "deep": set(METRIC_GROUPS),
 }
 
+# Recorded deviation from the original scope: deep was first costed at 3u.
+DEVIATION_NOTE = (
+    "Deep changed from 3u (scope v0) to 7u after the tier-freeze review, "
+    "to reflect full distributed-tracing overhead."
+)
+
 
 def build_cell_table(services):
     """One row per (service, metric group) cell, with the tiers that include it."""
@@ -37,3 +43,14 @@ def build_cell_table(services):
 def max_budget(services):
     """Cost of giving every service the deep tier."""
     return len(services) * TIER_COSTS["deep"]
+
+
+def run_stage2(services):
+    """Return the metric taxonomy, cost model and cell table for these services."""
+    return {
+        "metric_groups": METRIC_GROUPS,
+        "tier_costs": TIER_COSTS,
+        "deviation_note": DEVIATION_NOTE,
+        "cell_table": build_cell_table(services),
+        "max_budget_units": max_budget(services),
+    }
