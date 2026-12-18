@@ -1,6 +1,8 @@
-"""Tests for column helpers, RCA ranking metrics, bootstrap CI and splits."""
+"""Tests for common metrics, parquet loading, masking, and JSON I/O."""
+import pandas as pd
 import pytest
 
+from optitrace.common.data_io import cell_of, load_case_df, mask_cell, mask_to_tier
 from optitrace.common.metrics import (
     ac_at_k,
     avg_at_5,
@@ -41,3 +43,26 @@ def test_clustered_bootstrap_ci_and_loo():
     splits = list(loo_service_splits(cases))
     assert len(splits) == 2
     assert all(len(tr) + len(te) == 3 for _, tr, te in splits)
+
+
+def test_load_and_mask_cell_and_tier(tmp_path):
+    df = pd.DataFrame({
+        "timestamp": [0, 1, 2, 3],
+        "payment-service_latency": [10.0, 10.0, 50.0, 50.0],
+        "payment-service_cpu": [5.0, 5.0, 90.0, 90.0],
+        "payment-service_mem": [100.0, 100.0, 220.0, 220.0],
+        "payment-service_label": ["ok", "ok", "bad", "bad"],
+    })
+    pq = tmp_path / "case.parquet"
+    df.to_parquet(pq)
+    loaded = load_case_df(tmp_path)
+    assert "time" in loaded.columns
+    assert "payment-service_label" not in loaded.columns
+    assert cell_of("payment-service_mem") == ("payment-service", "memory")
+
+    masked_mem = mask_cell(loaded, "payment-service", "memory", inject_time=2)
+    assert list(masked_mem["payment-service_mem"]) == [100.0, 100.0, 100.0, 100.0]
+
+    tiered = mask_to_tier(loaded, {"payment-service": "medium"}, inject_step=2)
+    assert list(tiered["payment-service_cpu"]) == [5.0, 5.0, 90.0, 90.0]
+    assert list(tiered["payment-service_mem"]) == [100.0, 100.0, 100.0, 100.0]
