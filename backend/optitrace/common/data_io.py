@@ -65,3 +65,16 @@ def mask_to_tier(df, service_tiers, inject_step):
             fill = _pre_fault_mean(df, col, inject_step)
             df.loc[df["time"] >= inject_step, col] = fill
     return df
+
+
+def save_json(path, data):
+    """Write JSON neatly, creating parent folders if needed."""
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, indent=2))
+    return p
+
+
+def load_json(path):
+    """Read and parse JSON from disk."""
+    return json.loads(Path(path).read_text())
