@@ -10,3 +10,10 @@ TIER_COSTS = {
     "deep": 7,
 }
 TIER_NAMES = ["basic", "medium", "deep"]
+
+# Metric groups visible at each tier
+TIER_GROUPS = {
+    "basic": {"latency"},
+    "medium": {"latency", "cpu"},
+    "deep": set(METRIC_GROUPS),
+}
