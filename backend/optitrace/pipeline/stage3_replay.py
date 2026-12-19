@@ -1,7 +1,9 @@
 """Stage 3: counterfactual masked replay to measure telemetry diagnostic value."""
+from itertools import combinations
 import random
 import time
 import warnings
+import numpy as np
 import pandas as pd
 
 from optitrace.common.data_io import _pre_fault_mean, cell_of
@@ -116,4 +118,57 @@ def run_placebo_mask(parquet_path, target_service, inject_step, top_services, se
         "dv_baro": round(dv_baro, 6),
         "dv_corrgraph": round(dv_cg, 6),
         "suspect": suspect,
+    }
+
+
+def run_pairwise_masking(cases_dir, manifest_entries, top_services, k=3, redundancy_threshold=0.05):
+    """Mask pairs from the top-k services to detect redundant signals."""
+    t_wall, t_cpu = time.perf_counter(), time.process_time()
+    pairs = list(combinations(top_services[:k], 2))
+    pair_joint = {f"{a}|{b}": [] for a, b in pairs}
+    pair_singles = {f"{a}|{b}": {a: [], b: []} for a, b in pairs}
+
+    for entry in manifest_entries:
+        pq = cases_dir / entry["file"]
+        if not pq.exists():
+            continue
+        df = pd.read_parquet(pq)
+        inj, tgt = entry["inject_step"], entry["target_service"]
+        full_mrr = _run_engines(df, inj, tgt)["baro"]
+
+        for s1, s2 in pairs:
+            key = f"{s1}|{s2}"
+            m_joint = _apply_mask(_apply_mask(df, s1, METRIC_GROUPS, inj), s2, METRIC_GROUPS, inj)
+            pair_joint[key].append(full_mrr - _run_engines(m_joint, inj, tgt)["baro"])
+            m_s1 = _apply_mask(df, s1, METRIC_GROUPS, inj)
+            pair_singles[key][s1].append(full_mrr - _run_engines(m_s1, inj, tgt)["baro"])
+            m_s2 = _apply_mask(df, s2, METRIC_GROUPS, inj)
+            pair_singles[key][s2].append(full_mrr - _run_engines(m_s2, inj, tgt)["baro"])
+
+    results, redundant_pairs = {}, []
+    for s1, s2 in pairs:
+        key = f"{s1}|{s2}"
+        joint = float(np.mean(pair_joint[key])) if pair_joint[key] else 0.0
+        sing_sum = (
+            (float(np.mean(pair_singles[key][s1])) if pair_singles[key][s1] else 0.0)
+            + (float(np.mean(pair_singles[key][s2])) if pair_singles[key][s2] else 0.0)
+        )
+        excess = joint - sing_sum
+        flagged = excess > redundancy_threshold
+        results[key] = {
+            "joint_dv_baro": round(joint, 6),
+            "sum_singles_baro": round(sing_sum, 6),
+            "excess_baro": round(excess, 6),
+            "redundant": flagged,
+        }
+        if flagged:
+            redundant_pairs.append((s1, s2))
+
+    return {
+        "k": k,
+        "pairs_tested": pairs,
+        "results": results,
+        "redundant_pairs": redundant_pairs,
+        "wall_s": round(time.perf_counter() - t_wall, 4),
+        "cpu_s": round(time.process_time() - t_cpu, 4),
     }
