@@ -1,4 +1,4 @@
-"""Tests for Stage 3 masked replay."""
+"""Tests for Stage 3 masked replay, placebo control and pairwise masking."""
 import numpy as np
 import pandas as pd
 
@@ -7,6 +7,8 @@ from optitrace.pipeline.stage3_replay import (
     _cell_columns,
     measure_cell_dv,
     measure_direct_tier_dv,
+    run_pairwise_masking,
+    run_placebo_mask,
 )
 
 
@@ -46,3 +48,20 @@ def test_measure_cell_and_direct_tier_dv(tmp_path):
 
     direct = measure_direct_tier_dv(df, "payment-service", inj)
     assert set(direct["payment-service"]) == {"basic", "medium", "deep"}
+
+
+def test_placebo_and_pairwise_masking(tmp_path):
+    pq, _, inj = _write_trace(tmp_path)
+    placebo = run_placebo_mask(pq, "payment-service", inj, top_services=["payment-service"], seed=42)
+    assert placebo["service"] != "payment-service"
+    assert abs(placebo["dv_baro"]) <= 0.05
+    assert placebo["suspect"] is False
+
+    pw = run_pairwise_masking(
+        tmp_path,
+        [{"case": "c1", "target_service": "payment-service", "inject_step": inj, "file": pq.name}],
+        top_services=["payment-service", "api-gateway", "menu-service"],
+        k=2,
+    )
+    assert pw["pairs_tested"] == [("payment-service", "api-gateway")]
+    assert "payment-service|api-gateway" in pw["results"]
