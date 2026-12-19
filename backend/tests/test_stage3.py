@@ -1,14 +1,19 @@
-"""Tests for Stage 3 masked replay, placebo control and pairwise masking."""
+"""Tests for Stage 3 masked replay, placebo control, pairwise masking and leakage checks."""
 import numpy as np
 import pandas as pd
+import pytest
 
 from optitrace.pipeline.stage3_replay import (
     _apply_mask,
     _cell_columns,
+    aggregate_service_dvs,
     measure_cell_dv,
     measure_direct_tier_dv,
     run_pairwise_masking,
     run_placebo_mask,
+    run_stage3,
+    split_train_test_cases,
+    top_services_by_dv,
 )
 
 
@@ -65,3 +70,29 @@ def test_placebo_and_pairwise_masking(tmp_path):
     )
     assert pw["pairs_tested"] == [("payment-service", "api-gateway")]
     assert "payment-service|api-gateway" in pw["results"]
+
+
+def test_csv_aggregation_and_train_test_leakage_guard(tmp_path):
+    csv = tmp_path / "cell_dvs.csv"
+    pd.DataFrame([
+        {"cell_service": "payment-service", "cell_group": "latency", "dv_baro": 0.02},
+        {"cell_service": "payment-service", "cell_group": "cpu", "dv_baro": 0.03},
+        {"cell_service": "payment-service", "cell_group": "mem", "dv_baro": 0.04},
+        {"cell_service": "menu-service", "cell_group": "latency-90", "dv_baro": 0.01},
+    ]).to_csv(csv, index=False)
+
+    agg = run_stage3(csv)
+    assert agg["payment-service"] == {"basic": 0.02, "medium": 0.05, "deep": 0.09}
+    assert agg["menu-service"] == {"basic": 0.0, "medium": 0.0, "deep": 0.01}
+    assert top_services_by_dv(csv, k=1) == ["payment-service"]
+
+    with pytest.raises(FileNotFoundError):
+        run_stage3(tmp_path / "missing.csv")
+
+    cases = [
+        {"target_service": "payment-service", "fault_type": "cpu", "repeat": r}
+        for r in range(1, 7)
+    ]
+    tr, te = split_train_test_cases(cases, train_repeats=(1, 2, 3))
+    assert {c["repeat"] for c in tr} == {1, 2, 3}
+    assert {c["repeat"] for c in te} == {4, 5, 6}
