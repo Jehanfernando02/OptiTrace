@@ -172,3 +172,48 @@ def run_pairwise_masking(cases_dir, manifest_entries, top_services, k=3, redunda
         "wall_s": round(time.perf_counter() - t_wall, 4),
         "cpu_s": round(time.process_time() - t_cpu, 4),
     }
+
+
+def split_train_test_cases(cases, train_repeats=(1, 2, 3)):
+    """Split manifest cases by repeat number so repeats of one fault never leak."""
+    allowed = set(train_repeats)
+    train = [c for c in cases if int(c["repeat"]) in allowed]
+    test = [c for c in cases if int(c["repeat"]) not in allowed]
+    train_keys = {(c["target_service"], c["fault_type"], int(c["repeat"])) for c in train}
+    test_keys = {(c["target_service"], c["fault_type"], int(c["repeat"])) for c in test}
+    assert train_keys.isdisjoint(test_keys), "Repeat leakage between train and test splits"
+    return train, test
+
+
+def load_cell_dvs(csv_path):
+    """Load pre-computed cell diagnostic values CSV."""
+    return pd.read_csv(csv_path)
+
+
+def aggregate_service_dvs(dv_df, metric_col="dv_baro"):
+    """Sum normalized mean cell DVs per tier: {'deep': float, 'medium': float, 'basic': float}."""
+    df = dv_df.copy()
+    df["cell_group"] = df["cell_group"].map(norm_group)
+    out = {}
+    for svc, grp_df in df.groupby("cell_service"):
+        by_grp = grp_df.groupby("cell_group")[metric_col].mean().to_dict()
+        out[svc] = {
+            tier: round(float(sum(by_grp.get(g, 0.0) for g in TIER_GROUPS[tier])), 4)
+            for tier in TIER_NAMES
+        }
+    return out
+
+
+def run_stage3(csv_path):
+    """Load pre-computed cell DVs and return per-service summed tier values."""
+    if not csv_path.exists():
+        raise FileNotFoundError(f"DV CSV not found: {csv_path}")
+    return aggregate_service_dvs(load_cell_dvs(csv_path))
+
+
+def top_services_by_dv(csv_path, k=3):
+    """Return the top-*k* services ranked by deep-tier BARO DV."""
+    if not csv_path.exists():
+        return []
+    agg = run_stage3(csv_path)
+    return [svc for svc, _ in sorted(agg.items(), key=lambda kv: kv[1]["deep"], reverse=True)[:k]]
