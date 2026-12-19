@@ -1,4 +1,5 @@
 """Stage 3: counterfactual masked replay to measure telemetry diagnostic value."""
+import random
 import time
 import warnings
 import pandas as pd
@@ -90,3 +91,29 @@ def measure_direct_tier_dv(df, target_service, inject_step, services=None):
             }
         out[svc] = svc_dvs
     return out
+
+
+def run_placebo_mask(parquet_path, target_service, inject_step, top_services, seed=42):
+    """Mask one random non-top (service, group) cell as a null control."""
+    df = pd.read_parquet(parquet_path)
+    all_svcs = sorted({c.rsplit("_", 1)[0] for c in df.columns if c != "time"})
+    pool = [s for s in all_svcs if s not in top_services] or all_svcs
+
+    rng = random.Random(seed)
+    svc = rng.choice(pool)
+    grp = rng.choice(METRIC_GROUPS)
+
+    full_mrr = _run_engines(df, inject_step, target_service)
+    masked_mrr = _run_engines(_apply_mask(df, svc, [grp], inject_step), inject_step, target_service)
+    dv_baro = full_mrr["baro"] - masked_mrr["baro"]
+    dv_cg = full_mrr["corrgraph"] - masked_mrr["corrgraph"]
+    suspect = abs(dv_baro) > 0.05
+    if suspect:
+        warnings.warn(f"Placebo mask ({svc}/{grp}) had unexpected DV={dv_baro:.4f}", stacklevel=2)
+    return {
+        "service": svc,
+        "group": grp,
+        "dv_baro": round(dv_baro, 6),
+        "dv_corrgraph": round(dv_cg, 6),
+        "suspect": suspect,
+    }
