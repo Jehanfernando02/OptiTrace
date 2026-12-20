@@ -100,3 +100,29 @@ def fill_missing_with_lookup(measured_by_fault, services):
         else:
             filled[svc] = dict(tier_means)
     return filled
+
+
+def apply_interaction_discounts(service_dvs, interaction_results, redundancy_threshold=0.01, discount_factor=0.5):
+    """Discount the lower-DV service in any negatively interacting pair to avoid double-counting."""
+    adjusted = {svc: dict(vals) for svc, vals in service_dvs.items()}
+    discounts = []
+
+    for pair_key, info in interaction_results.items():
+        if "|" not in pair_key:
+            continue
+        s1, s2 = pair_key.split("|", 1)
+        if s1 not in adjusted or s2 not in adjusted:
+            continue
+        excess = info.get("excess_baro", 0.0)
+        if excess < -redundancy_threshold:
+            overlap = abs(excess) * discount_factor
+            target = s1 if adjusted[s1].get("deep", 0.0) <= adjusted[s2].get("deep", 0.0) else s2
+            for tier in ("medium", "deep"):
+                adjusted[target][tier] = round(max(0.0, adjusted[target].get(tier, 0.0) - overlap), 6)
+            discounts.append({
+                "pair": [s1, s2],
+                "excess_baro": round(excess, 6),
+                "discounted_service": target,
+                "discount_applied": round(overlap, 6),
+            })
+    return adjusted, discounts
