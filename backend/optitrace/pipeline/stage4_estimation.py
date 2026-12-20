@@ -126,3 +126,25 @@ def apply_interaction_discounts(service_dvs, interaction_results, redundancy_thr
                 "discount_applied": round(overlap, 6),
             })
     return adjusted, discounts
+
+
+def run_stage4(measured_dvs, services, topology_edges=None, stage0_path=None):
+    """
+    Combine measured DVs (including zero/negative measured values) with lookup and
+    dynamic Stage 0 structural priors for unmeasured or cold-start services.
+    """
+    edges = topology_edges
+    if edges is None and stage0_path is not None:
+        edges = load_topology_from_stage0(stage0_path)
+    features = compute_topology_features(services, edges) if edges else None
+    lookup_dvs = fill_missing_with_lookup(measured_dvs, services) if measured_dvs else {}
+
+    out = {}
+    for svc in services:
+        if measured_dvs and svc in measured_dvs:
+            out[svc] = {**{t: float(measured_dvs[svc][t]) for t in TIER_NAMES}, "source": "measured"}
+        elif svc in lookup_dvs:
+            out[svc] = {**lookup_dvs[svc], "source": "predicted-lookup"}
+        else:
+            out[svc] = {**structure_prior_dv(svc, features=features), "source": "predicted-structure"}
+    return out
