@@ -1,10 +1,11 @@
-"""Tests verifying Stage 5 exact DP against brute-force search."""
+"""Tests verifying Stage 5 exact DP, infeasible budgets and negative DVs."""
 from optitrace.allocation.knapsack import (
     solve_exact_dp,
     solve_exhaustive,
     total_cost,
     verify_floors,
 )
+from optitrace.pipeline.stage5_allocate import run_stage5
 
 SERVICES = ["api-gateway", "payment-service", "order-service", "menu-service"]
 DVS = {
@@ -24,3 +25,15 @@ def test_dp_matches_exhaustive_search_across_budgets():
         assert verify_floors(dp_plan, FLOORS)
         assert total_cost(dp_plan) <= budget
         assert bf_plan is not None
+
+
+def test_run_stage5_infeasible_and_negative_dvs():
+    bad = run_stage5(SERVICES, DVS, budget=3, floors=FLOORS)
+    assert bad["feasible"] is False
+    assert bad["budget_ok"] is False
+
+    neg_dvs = {s: {"basic": -0.02, "medium": -0.01, "deep": -0.03, "source": "measured"} for s in SERVICES}
+    neg = run_stage5(SERVICES, neg_dvs, budget=10, floors=FLOORS)
+    assert neg["feasible"] is True
+    assert neg["total_value"] < 0.0
+    assert neg["floors_ok"] is True
