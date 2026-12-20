@@ -1,4 +1,6 @@
 """Multiple-choice knapsack solved by dynamic programming (exact)."""
+from itertools import product
+
 from optitrace.pipeline.stage2_tiers import TIER_COSTS, TIER_NAMES
 
 
@@ -43,3 +45,27 @@ def solve_exact_dp(services, service_tier_values, budget, floors=None):
         plan[services[i - 1]] = tier
         b -= TIER_COSTS[tier]
     return plan, best_val
+
+
+def total_cost(plan):
+    """Total budget units spent by *plan*."""
+    return sum(TIER_COSTS[t] for t in plan.values())
+
+
+def verify_floors(plan, floors):
+    """True iff every service stays at or above its floor."""
+    return all(TIER_COSTS[plan[s]] >= TIER_COSTS[floors.get(s, "basic")] for s in plan)
+
+
+def solve_exhaustive(services, service_tier_values, budget, floors=None):
+    """Brute-force oracle for small n to verify solve_exact_dp optimality."""
+    floors = floors or {}
+    best_plan, best_val = None, float("-inf")
+    for combo in product(TIER_NAMES, repeat=len(services)):
+        cand = dict(zip(services, combo))
+        if not verify_floors(cand, floors) or total_cost(cand) > budget:
+            continue
+        val = sum(service_tier_values[s].get(t, 0.0) for s, t in cand.items())
+        if val > best_val:
+            best_val, best_plan = val, cand
+    return best_plan, best_val
