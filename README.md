@@ -135,9 +135,9 @@ Every injection is logged (service, fault type, time, repeat). Repeats of one fa
 | Design, scope, skeleton, licence, config and test setup | Done |
 | Testbed (20 per-process services, 5 fault types, injection log, collector) | Done |
 | Stage 3 masked replay (per cell, placebo, pairwise, leakage checks) | Done |
-| Stage 5 allocator (DP, floors, checked against exhaustive search) | Planned |
+| Stage 5 allocator (DP, floors, checked against exhaustive search) | Done |
 | Stage 6 comparison against simple rules | Planned |
-| Stage 4 estimation | Planned |
+| Stage 4 estimation | Done |
 | Stage 0 discovery | Done |
 | Stage 1 floors and Stage 2 tiers | Done |
 | Stage 7 plan output, cold-start path and CLI | Planned |
