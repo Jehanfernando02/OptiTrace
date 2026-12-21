@@ -28,3 +28,33 @@ def detect_telemetry_flags(service_dvs, redundant_pairs=None, tool_disagreements
                 "message": "BARO and CorrGraph rank this service differently; treat its value as uncertain.",
             })
     return flags
+
+
+def build_evidence_report(
+    services,
+    allocated,
+    service_dvs,
+    confidence_by_svc=None,
+    flags_by_svc=None,
+):
+    """
+    Build per-service evidence & confidence profile. Never invents confidence scores:
+    outputs 'Insufficient evidence' whenever CI/support data is absent.
+    """
+    confidence_by_svc = confidence_by_svc or {}
+    flags_by_svc = flags_by_svc or {}
+    report = {}
+    for svc in services:
+        tier = allocated[svc]
+        dvs = service_dvs.get(svc, {})
+        prov = dvs.get("source", "measured")
+        ci = confidence_by_svc.get(svc)
+        report[svc] = {
+            "recommended_tier": tier,
+            "diagnostic_value": dvs.get(tier, 0.0),
+            "provenance": prov,
+            "rca_method": "BARO" if prov == "measured" else "None (predicted)",
+            "confidence": ci if ci is not None else "Insufficient evidence",
+            "flags": flags_by_svc.get(svc, []),
+        }
+    return report
