@@ -1,4 +1,4 @@
-"""Verification checks on frozen V1 and V2 (original + corrected) results."""
+"""Verification checks on frozen V1, V2, V3 and V4 results."""
 import json
 from pathlib import Path
 
@@ -16,3 +16,24 @@ def test_e20_manifest_and_v2_correction():
     assert orig["auc_budget"]["fixed_latency_cpu"] == 0.4421
     assert corr["auc_budget"]["fixed_latency_cpu"] == 0.5115
     assert corr["H3_allocation_vs_baselines"]["gate_plus_0.05_met"] is False
+
+
+def test_v3_and_v4_honest_outcomes():
+    audit = json.loads((RESULTS_DIR / "E20_v3_feasibility_audit.json").read_text())
+    assert audit["verdict"] == "does not add information"
+
+    v3 = json.loads((RESULTS_DIR / "E20_v3_confirmatory_eval.json").read_text())
+    assert v3["h1_gate_pass_plus_005"] is False
+
+    tight = json.loads((RESULTS_DIR / "E20_v3_tight_budget_cis.json").read_text())
+    assert all(
+        rec["p_holm"] >= 0.05
+        for b in ("26", "36")
+        for rec in tight[b]["v2_direct_dp_vs"].values()
+    )
+
+    v4 = json.loads((RESULTS_DIR / "E20_v4_tight_eval.json").read_text())
+    assert v4["gate_pass_plus_005_holm"] is False
+
+    ml = json.loads((RESULTS_DIR / "E_ml_final_eval_seed4026.json").read_text())
+    assert ml["verdict"] == "EXCLUDE_ML_NEGATIVE_RESULT"
