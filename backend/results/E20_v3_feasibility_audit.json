@@ -1,0 +1,590 @@
+{
+  "protocol": "PROTOCOL_V3.md",
+  "data_scope": "repeats 1-3 ONLY (300 training cases); repeats 4-6 untouched",
+  "verdict": "does not add information",
+  "a_topology_vs_replay": {
+    "spearman_B_vs_DV_deep": -0.2861,
+    "p_value": 0.2213,
+    "kendall_B_vs_DV_deep": -0.2092,
+    "repeat_pair_spearman_deep": [
+      0.4947,
+      0.594,
+      0.6632
+    ],
+    "mean_repeat_reliability_spearman": 0.584
+  },
+  "b_hybrid_cv_primary_58u": {
+    "floors_name": "primary_58u",
+    "floor_cost": 58,
+    "budgets": [
+      62,
+      78,
+      93,
+      109,
+      124
+    ],
+    "methods": {
+      "topology_only": {
+        "auc_mrr": 0.4451,
+        "per_budget_mrr": {
+          "62": 0.4631,
+          "78": 0.3793,
+          "93": 0.3801,
+          "109": 0.4943,
+          "124": 0.5087
+        }
+      },
+      "criticality_only": {
+        "auc_mrr": 0.5159,
+        "per_budget_mrr": {
+          "62": 0.4631,
+          "78": 0.5305,
+          "93": 0.5264,
+          "109": 0.5208,
+          "124": 0.5388
+        }
+      },
+      "structure_only": {
+        "auc_mrr": 0.5189,
+        "per_budget_mrr": {
+          "62": 0.4631,
+          "78": 0.5305,
+          "93": 0.5384,
+          "109": 0.531,
+          "124": 0.5317
+        }
+      },
+      "fixed_latency_cpu": {
+        "auc_mrr": 0.5148,
+        "per_budget_mrr": {
+          "62": 0.4504,
+          "78": 0.5304,
+          "93": 0.5318,
+          "109": 0.5272,
+          "124": 0.5343
+        }
+      },
+      "uniform": {
+        "auc_mrr": 0.4884,
+        "per_budget_mrr": {
+          "62": 0.4504,
+          "78": 0.471,
+          "93": 0.4653,
+          "109": 0.5208,
+          "124": 0.5343
+        }
+      },
+      "v2_direct_dp": {
+        "auc_mrr": 0.5267,
+        "per_budget_mrr": {
+          "62": 0.478,
+          "78": 0.5319,
+          "93": 0.5356,
+          "109": 0.5443,
+          "124": 0.5437
+        }
+      },
+      "hybrid_lam_0.25": {
+        "auc_mrr": 0.3862,
+        "per_budget_mrr": {
+          "62": 0.3838,
+          "78": 0.3867,
+          "93": 0.3867,
+          "109": 0.3867,
+          "124": 0.3867
+        }
+      },
+      "hybrid_lam_0.5": {
+        "auc_mrr": 0.3862,
+        "per_budget_mrr": {
+          "62": 0.3838,
+          "78": 0.3867,
+          "93": 0.3867,
+          "109": 0.3867,
+          "124": 0.3867
+        }
+      },
+      "hybrid_lam_1.0": {
+        "auc_mrr": 0.4564,
+        "per_budget_mrr": {
+          "62": 0.4461,
+          "78": 0.4569,
+          "93": 0.4597,
+          "109": 0.4597,
+          "124": 0.4597
+        }
+      },
+      "hybrid_lam_2.0": {
+        "auc_mrr": 0.4689,
+        "per_budget_mrr": {
+          "62": 0.4627,
+          "78": 0.4672,
+          "93": 0.4715,
+          "109": 0.4715,
+          "124": 0.4715
+        }
+      },
+      "hybrid_lam_4.0": {
+        "auc_mrr": 0.495,
+        "per_budget_mrr": {
+          "62": 0.478,
+          "78": 0.4817,
+          "93": 0.5042,
+          "109": 0.5055,
+          "124": 0.5055
+        }
+      }
+    },
+    "best_hybrid": "hybrid_lam_4.0",
+    "best_simple": "structure_only",
+    "best_hybrid_vs_topology": {
+      "diff": 0.0499,
+      "clustered_se": 0.0194
+    },
+    "best_hybrid_vs_best_simple": {
+      "diff": -0.0239,
+      "clustered_se": 0.0156
+    },
+    "v2_direct_vs_best_simple": {
+      "diff": 0.0078,
+      "clustered_se": 0.0071
+    }
+  },
+  "c_confidence_calibration": {
+    "baro_vs_corrgraph_spearman_deep": -0.3023,
+    "median_repeat_sd_deep": 0.0042,
+    "flagged_unreliable_services": [
+      "api-gateway",
+      "order-service",
+      "menu-service",
+      "user-service",
+      "payment-service",
+      "delivery-service",
+      "rider-service",
+      "analytics-service",
+      "edge-router",
+      "checkout-service",
+      "currency-service",
+      "recommendation-service",
+      "ad-service",
+      "email-service",
+      "queue-master"
+    ],
+    "n_flagged": 15,
+    "per_service": {
+      "api-gateway": {
+        "baro_dv_deep": 0.0185,
+        "corrgraph_dv_deep": 0.0166,
+        "repeat_sd_deep": 0.0053,
+        "baro_cg_rank_gap": 10
+      },
+      "order-service": {
+        "baro_dv_deep": 0.0078,
+        "corrgraph_dv_deep": 0.0129,
+        "repeat_sd_deep": 0.0045,
+        "baro_cg_rank_gap": 12
+      },
+      "restaurant-service": {
+        "baro_dv_deep": 0.0263,
+        "corrgraph_dv_deep": 0.017,
+        "repeat_sd_deep": 0.003,
+        "baro_cg_rank_gap": 1
+      },
+      "menu-service": {
+        "baro_dv_deep": 0.0213,
+        "corrgraph_dv_deep": 0.0147,
+        "repeat_sd_deep": 0.0044,
+        "baro_cg_rank_gap": 3
+      },
+      "user-service": {
+        "baro_dv_deep": 0.0211,
+        "corrgraph_dv_deep": 0.0177,
+        "repeat_sd_deep": 0.0033,
+        "baro_cg_rank_gap": 9
+      },
+      "payment-service": {
+        "baro_dv_deep": 0.0172,
+        "corrgraph_dv_deep": 0.0179,
+        "repeat_sd_deep": 0.0024,
+        "baro_cg_rank_gap": 16
+      },
+      "notification-service": {
+        "baro_dv_deep": 0.0134,
+        "corrgraph_dv_deep": 0.0079,
+        "repeat_sd_deep": 0.0026,
+        "baro_cg_rank_gap": 4
+      },
+      "delivery-service": {
+        "baro_dv_deep": 0.025,
+        "corrgraph_dv_deep": -0.0135,
+        "repeat_sd_deep": 0.0047,
+        "baro_cg_rank_gap": 15
+      },
+      "rider-service": {
+        "baro_dv_deep": 0.0176,
+        "corrgraph_dv_deep": 0.0155,
+        "repeat_sd_deep": 0.0043,
+        "baro_cg_rank_gap": 10
+      },
+      "analytics-service": {
+        "baro_dv_deep": 0.0207,
+        "corrgraph_dv_deep": -0.0036,
+        "repeat_sd_deep": 0.0034,
+        "baro_cg_rank_gap": 6
+      },
+      "edge-router": {
+        "baro_dv_deep": 0.0249,
+        "corrgraph_dv_deep": 0.0117,
+        "repeat_sd_deep": 0.0043,
+        "baro_cg_rank_gap": 4
+      },
+      "checkout-service": {
+        "baro_dv_deep": 0.0109,
+        "corrgraph_dv_deep": 0.0098,
+        "repeat_sd_deep": 0.0137,
+        "baro_cg_rank_gap": 7
+      },
+      "cart-service": {
+        "baro_dv_deep": 0.0216,
+        "corrgraph_dv_deep": 0.0115,
+        "repeat_sd_deep": 0.0028,
+        "baro_cg_rank_gap": 2
+      },
+      "catalogue-service": {
+        "baro_dv_deep": 0.0275,
+        "corrgraph_dv_deep": 0.0163,
+        "repeat_sd_deep": 0.0036,
+        "baro_cg_rank_gap": 2
+      },
+      "shipping-service": {
+        "baro_dv_deep": 0.0187,
+        "corrgraph_dv_deep": 0.0078,
+        "repeat_sd_deep": 0.0004,
+        "baro_cg_rank_gap": 2
+      },
+      "currency-service": {
+        "baro_dv_deep": 0.0249,
+        "corrgraph_dv_deep": 0.007,
+        "repeat_sd_deep": 0.0118,
+        "baro_cg_rank_gap": 9
+      },
+      "recommendation-service": {
+        "baro_dv_deep": 0.0184,
+        "corrgraph_dv_deep": 0.0119,
+        "repeat_sd_deep": 0.006,
+        "baro_cg_rank_gap": 6
+      },
+      "ad-service": {
+        "baro_dv_deep": 0.0217,
+        "corrgraph_dv_deep": 0.0098,
+        "repeat_sd_deep": 0.0087,
+        "baro_cg_rank_gap": 5
+      },
+      "email-service": {
+        "baro_dv_deep": 0.0297,
+        "corrgraph_dv_deep": -0.011,
+        "repeat_sd_deep": 0.0023,
+        "baro_cg_rank_gap": 17
+      },
+      "queue-master": {
+        "baro_dv_deep": 0.033,
+        "corrgraph_dv_deep": -0.0027,
+        "repeat_sd_deep": 0.0041,
+        "baro_cg_rank_gap": 16
+      }
+    }
+  },
+  "d_floor_sensitivity": {
+    "critical_only_50u": {
+      "floors_name": "critical_only_50u",
+      "floor_cost": 50,
+      "budgets": [
+        55,
+        72,
+        89,
+        106,
+        123
+      ],
+      "methods": {
+        "topology_only": {
+          "auc_mrr": 0.4125,
+          "per_budget_mrr": {
+            "55": 0.3426,
+            "72": 0.372,
+            "89": 0.4098,
+            "106": 0.4472,
+            "123": 0.4907
+          }
+        },
+        "criticality_only": {
+          "auc_mrr": 0.4894,
+          "per_budget_mrr": {
+            "55": 0.331,
+            "72": 0.5317,
+            "89": 0.5246,
+            "106": 0.5208,
+            "123": 0.5388
+          }
+        },
+        "structure_only": {
+          "auc_mrr": 0.4945,
+          "per_budget_mrr": {
+            "55": 0.3492,
+            "72": 0.5317,
+            "89": 0.529,
+            "106": 0.531,
+            "123": 0.5317
+          }
+        },
+        "fixed_latency_cpu": {
+          "auc_mrr": 0.489,
+          "per_budget_mrr": {
+            "55": 0.3268,
+            "72": 0.5285,
+            "89": 0.528,
+            "106": 0.5272,
+            "123": 0.5343
+          }
+        },
+        "uniform": {
+          "auc_mrr": 0.489,
+          "per_budget_mrr": {
+            "55": 0.3268,
+            "72": 0.5285,
+            "89": 0.528,
+            "106": 0.5272,
+            "123": 0.5343
+          }
+        },
+        "v2_direct_dp": {
+          "auc_mrr": 0.5047,
+          "per_budget_mrr": {
+            "55": 0.3697,
+            "72": 0.5352,
+            "89": 0.5306,
+            "106": 0.5443,
+            "123": 0.5437
+          }
+        },
+        "hybrid_lam_0.25": {
+          "auc_mrr": 0.3565,
+          "per_budget_mrr": {
+            "55": 0.3417,
+            "72": 0.3602,
+            "89": 0.3602,
+            "106": 0.3602,
+            "123": 0.3602
+          }
+        },
+        "hybrid_lam_0.5": {
+          "auc_mrr": 0.3624,
+          "per_budget_mrr": {
+            "55": 0.3417,
+            "72": 0.3676,
+            "89": 0.3676,
+            "106": 0.3676,
+            "123": 0.3676
+          }
+        },
+        "hybrid_lam_1.0": {
+          "auc_mrr": 0.4203,
+          "per_budget_mrr": {
+            "55": 0.3588,
+            "72": 0.4355,
+            "89": 0.4357,
+            "106": 0.4357,
+            "123": 0.4357
+          }
+        },
+        "hybrid_lam_2.0": {
+          "auc_mrr": 0.4307,
+          "per_budget_mrr": {
+            "55": 0.3733,
+            "72": 0.4443,
+            "89": 0.4453,
+            "106": 0.4453,
+            "123": 0.4453
+          }
+        },
+        "hybrid_lam_4.0": {
+          "auc_mrr": 0.4542,
+          "per_budget_mrr": {
+            "55": 0.3716,
+            "72": 0.4589,
+            "89": 0.4801,
+            "106": 0.4801,
+            "123": 0.4801
+          }
+        }
+      },
+      "best_hybrid": "hybrid_lam_4.0",
+      "best_simple": "structure_only",
+      "best_hybrid_vs_topology": {
+        "diff": 0.0417,
+        "clustered_se": 0.0243
+      },
+      "best_hybrid_vs_best_simple": {
+        "diff": -0.0404,
+        "clustered_se": 0.0178
+      },
+      "v2_direct_vs_best_simple": {
+        "diff": 0.0102,
+        "clustered_se": 0.0072
+      }
+    },
+    "uniform_basic_20u": {
+      "floors_name": "uniform_basic_20u",
+      "floor_cost": 20,
+      "budgets": [
+        26,
+        49,
+        72,
+        95,
+        117
+      ],
+      "methods": {
+        "topology_only": {
+          "auc_mrr": 0.3776,
+          "per_budget_mrr": {
+            "26": 0.2897,
+            "49": 0.3234,
+            "72": 0.372,
+            "95": 0.4268,
+            "117": 0.4762
+          }
+        },
+        "criticality_only": {
+          "auc_mrr": 0.4869,
+          "per_budget_mrr": {
+            "26": 0.2851,
+            "49": 0.5624,
+            "72": 0.5317,
+            "95": 0.524,
+            "117": 0.5313
+          }
+        },
+        "structure_only": {
+          "auc_mrr": 0.4932,
+          "per_budget_mrr": {
+            "26": 0.3111,
+            "49": 0.5647,
+            "72": 0.5328,
+            "95": 0.5295,
+            "117": 0.5277
+          }
+        },
+        "fixed_latency_cpu": {
+          "auc_mrr": 0.4964,
+          "per_budget_mrr": {
+            "26": 0.2989,
+            "49": 0.5624,
+            "72": 0.553,
+            "95": 0.5408,
+            "117": 0.5268
+          }
+        },
+        "uniform": {
+          "auc_mrr": 0.4964,
+          "per_budget_mrr": {
+            "26": 0.2989,
+            "49": 0.5624,
+            "72": 0.553,
+            "95": 0.5408,
+            "117": 0.5268
+          }
+        },
+        "v2_direct_dp": {
+          "auc_mrr": 0.5232,
+          "per_budget_mrr": {
+            "26": 0.3663,
+            "49": 0.5643,
+            "72": 0.562,
+            "95": 0.5616,
+            "117": 0.5616
+          }
+        },
+        "hybrid_lam_0.25": {
+          "auc_mrr": 0.3599,
+          "per_budget_mrr": {
+            "26": 0.3033,
+            "49": 0.3737,
+            "72": 0.3741,
+            "95": 0.3741,
+            "117": 0.3741
+          }
+        },
+        "hybrid_lam_0.5": {
+          "auc_mrr": 0.366,
+          "per_budget_mrr": {
+            "26": 0.3033,
+            "49": 0.3815,
+            "72": 0.3818,
+            "95": 0.3818,
+            "117": 0.3818
+          }
+        },
+        "hybrid_lam_1.0": {
+          "auc_mrr": 0.428,
+          "per_budget_mrr": {
+            "26": 0.3444,
+            "49": 0.4438,
+            "72": 0.4506,
+            "95": 0.4506,
+            "117": 0.4506
+          }
+        },
+        "hybrid_lam_2.0": {
+          "auc_mrr": 0.4344,
+          "per_budget_mrr": {
+            "26": 0.3621,
+            "49": 0.4506,
+            "72": 0.4531,
+            "95": 0.4531,
+            "117": 0.4531
+          }
+        },
+        "hybrid_lam_4.0": {
+          "auc_mrr": 0.4501,
+          "per_budget_mrr": {
+            "26": 0.3659,
+            "49": 0.4506,
+            "72": 0.478,
+            "95": 0.478,
+            "117": 0.478
+          }
+        }
+      },
+      "best_hybrid": "hybrid_lam_4.0",
+      "best_simple": "fixed_latency_cpu",
+      "best_hybrid_vs_topology": {
+        "diff": 0.0725,
+        "clustered_se": 0.033
+      },
+      "best_hybrid_vs_best_simple": {
+        "diff": -0.0463,
+        "clustered_se": 0.026
+      },
+      "v2_direct_vs_best_simple": {
+        "diff": 0.0268,
+        "clustered_se": 0.0118
+      }
+    }
+  },
+  "e_exploratory_skip_replay": {
+    "label": "possibly outside proposal scope, pending supervisor approval",
+    "agreement_threshold_rank_diff": 3,
+    "agree_services_count": 7,
+    "agree_services": [
+      "user-service",
+      "notification-service",
+      "analytics-service",
+      "edge-router",
+      "cart-service",
+      "catalogue-service",
+      "recommendation-service"
+    ],
+    "potential_replay_sweeps_saved_pct": 35.0,
+    "note": "Kept strictly out of main pipeline; requires supervisor approval before any scope addition."
+  },
+  "wall_s": 1355.3
+}
