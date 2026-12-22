@@ -1,0 +1,134 @@
+{
+  "experiment": "E_clustered_bootstrap_holm",
+  "bootstrap_type": "clustered_by_service_x_fault_type",
+  "n_bootstrap": 5000,
+  "pre_registered_gate": {
+    "method": "optitrace_dp",
+    "baseline": "fixed_latency_cpu",
+    "threshold": 0.05,
+    "metric": "AUC-Budget"
+  },
+  "pre_registered_budgets": [
+    35,
+    42,
+    49,
+    56,
+    63
+  ],
+  "note_on_budgets": "Pre-registered budgets of 20% (14u) and 35% (25u) are excluded because both are below the mandatory floor cost (33u). This is documented as a post-hoc deviation (see deviations log). Feasible budgets 35u\u201363u are used.",
+  "scopes": {
+    "scope_a_e1_held_out_repeats": {
+      "auc_budget": {
+        "optitrace_dp": 0.5579,
+        "fixed_latency_cpu": 0.5338,
+        "uniform": 0.5417,
+        "criticality_only": 0.5295
+      },
+      "clustered_bootstrap_5k": {
+        "dp_vs_fixed_latency_cpu": {
+          "delta_auc": 0.0241,
+          "ci_95": [
+            -0.0049,
+            0.0547
+          ],
+          "excludes_zero": false,
+          "p_uncorrected": 0.1096,
+          "p_holm": 0.2192,
+          "significant_after_holm": false
+        },
+        "dp_vs_uniform": {
+          "delta_auc": 0.0162,
+          "ci_95": [
+            -0.0067,
+            0.0407
+          ],
+          "excludes_zero": false,
+          "p_uncorrected": 0.176,
+          "p_holm": 0.2192,
+          "significant_after_holm": false
+        },
+        "dp_vs_criticality_only": {
+          "delta_auc": 0.0285,
+          "ci_95": [
+            0.0013,
+            0.058
+          ],
+          "excludes_zero": true,
+          "p_uncorrected": 0.0404,
+          "p_holm": 0.1212,
+          "significant_after_holm": false
+        }
+      },
+      "pre_registered_gate": {
+        "key": "dp_vs_fixed_latency_cpu",
+        "verdict": "NOT MET (tie under pre-registered rules)",
+        "delta_auc": 0.0241,
+        "ci_95": [
+          -0.0049,
+          0.0547
+        ],
+        "excludes_zero": false,
+        "p_uncorrected": 0.1096,
+        "p_holm": 0.2192,
+        "significant_after_holm": false
+      }
+    },
+    "scope_b_e6_unseen_faults": {
+      "auc_budget": {
+        "optitrace_dp": 0.4507,
+        "fixed_latency_cpu": 0.4445,
+        "uniform": 0.4475,
+        "criticality_only": 0.4462
+      },
+      "clustered_bootstrap_5k": {
+        "dp_vs_fixed_latency_cpu": {
+          "delta_auc": 0.0063,
+          "ci_95": [
+            -0.0184,
+            0.0319
+          ],
+          "excludes_zero": false,
+          "p_uncorrected": 0.6136,
+          "p_holm": 1.0,
+          "significant_after_holm": false
+        },
+        "dp_vs_uniform": {
+          "delta_auc": 0.0032,
+          "ci_95": [
+            -0.0204,
+            0.0285
+          ],
+          "excludes_zero": false,
+          "p_uncorrected": 0.7992,
+          "p_holm": 1.0,
+          "significant_after_holm": false
+        },
+        "dp_vs_criticality_only": {
+          "delta_auc": 0.0046,
+          "ci_95": [
+            -0.021,
+            0.0314
+          ],
+          "excludes_zero": false,
+          "p_uncorrected": 0.712,
+          "p_holm": 1.0,
+          "significant_after_holm": false
+        }
+      },
+      "pre_registered_gate": {
+        "key": "dp_vs_fixed_latency_cpu",
+        "verdict": "NOT MET (tie under pre-registered rules)",
+        "delta_auc": 0.0063,
+        "ci_95": [
+          -0.0184,
+          0.0319
+        ],
+        "excludes_zero": false,
+        "p_uncorrected": 0.6136,
+        "p_holm": 1.0,
+        "significant_after_holm": false
+      }
+    }
+  },
+  "wall_s": 122.01
+}
