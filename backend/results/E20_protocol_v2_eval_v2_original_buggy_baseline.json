@@ -1,0 +1,730 @@
+{
+  "experiment": "E20_protocol_v2_confirmatory",
+  "train_repeats": "1-3 (300 cases)",
+  "test_repeats": "4-6 (300 cases)",
+  "n_clusters": 100,
+  "floor_cost": 58,
+  "max_budget": 140,
+  "free_budget": 82,
+  "feasible_plans_per_budget": {
+    "62": 99,
+    "78": 32155,
+    "93": 276456,
+    "109": 528482,
+    "124": 559170
+  },
+  "full_telemetry_mrr": 0.5328,
+  "floor_only_mrr": 0.3715,
+  "auc_budget": {
+    "v2_direct_dp": 0.5105,
+    "v1_summed_dp": 0.5105,
+    "fixed_latency_cpu": 0.4421,
+    "uniform": 0.4886,
+    "criticality_only": 0.5115,
+    "structure_only": 0.5104,
+    "highest_volume": 0.5043,
+    "random_mean_5": 0.4944
+  },
+  "per_budget_mrr": {
+    "62": {
+      "v2_direct_dp": 0.4565,
+      "v1_summed_dp": 0.4565,
+      "fixed_latency_cpu": 0.4451,
+      "uniform": 0.4451,
+      "criticality_only": 0.4451,
+      "structure_only": 0.445,
+      "highest_volume": 0.4561,
+      "random_mean_5": 0.4518
+    },
+    "78": {
+      "v2_direct_dp": 0.515,
+      "v1_summed_dp": 0.515,
+      "fixed_latency_cpu": 0.3792,
+      "uniform": 0.4703,
+      "criticality_only": 0.5167,
+      "structure_only": 0.511,
+      "highest_volume": 0.4833,
+      "random_mean_5": 0.477
+    },
+    "93": {
+      "v2_direct_dp": 0.5167,
+      "v1_summed_dp": 0.5167,
+      "fixed_latency_cpu": 0.3808,
+      "uniform": 0.4732,
+      "criticality_only": 0.5182,
+      "structure_only": 0.5185,
+      "highest_volume": 0.5199,
+      "random_mean_5": 0.4874
+    },
+    "109": {
+      "v2_direct_dp": 0.5221,
+      "v1_summed_dp": 0.5221,
+      "fixed_latency_cpu": 0.5248,
+      "uniform": 0.5248,
+      "criticality_only": 0.5248,
+      "structure_only": 0.5255,
+      "highest_volume": 0.5248,
+      "random_mean_5": 0.5248
+    },
+    "124": {
+      "v2_direct_dp": 0.5217,
+      "v1_summed_dp": 0.5217,
+      "fixed_latency_cpu": 0.5248,
+      "uniform": 0.5299,
+      "criticality_only": 0.5299,
+      "structure_only": 0.5307,
+      "highest_volume": 0.5248,
+      "random_mean_5": 0.5275
+    }
+  },
+  "H1_calibration": {
+    "median_abs_re_direct": 0.0862,
+    "median_abs_re_summed": 0.4491,
+    "delta_median_abs_re": -0.3628,
+    "ci_95": [
+      -0.3971,
+      0.4659
+    ],
+    "p_raw": 0.28,
+    "p_holm": 0.56,
+    "pass": false
+  },
+  "H2_ranking": {
+    "by_budget": {
+      "62": {
+        "rho_direct": 0.7647,
+        "rho_summed": 0.7647,
+        "direct_ge_summed": true
+      },
+      "78": {
+        "rho_direct": 0.8909,
+        "rho_summed": 0.8909,
+        "direct_ge_summed": true
+      },
+      "93": {
+        "rho_direct": 0.4182,
+        "rho_summed": 0.4182,
+        "direct_ge_summed": true
+      },
+      "109": {
+        "rho_direct": -0.5556,
+        "rho_summed": -0.5556,
+        "direct_ge_summed": true
+      },
+      "124": {
+        "rho_direct": -0.434,
+        "rho_summed": -0.434,
+        "direct_ge_summed": true
+      }
+    },
+    "all_budgets_direct_ge_summed": true,
+    "p_raw_min_diff": 2.0,
+    "p_holm": 1.0
+  },
+  "H3_allocation_vs_baselines": {
+    "v1_summed_dp": {
+      "delta_auc": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "excludes_zero": false,
+      "p_raw": 2.0
+    },
+    "fixed_latency_cpu": {
+      "delta_auc": 0.0683,
+      "ci_95": [
+        0.0309,
+        0.1069
+      ],
+      "excludes_zero": true,
+      "p_raw": 0.0003
+    },
+    "uniform": {
+      "delta_auc": 0.0219,
+      "ci_95": [
+        -0.005,
+        0.0518
+      ],
+      "excludes_zero": false,
+      "p_raw": 0.1327
+    },
+    "criticality_only": {
+      "delta_auc": -0.001,
+      "ci_95": [
+        -0.0165,
+        0.0126
+      ],
+      "excludes_zero": false,
+      "p_raw": 0.8647
+    },
+    "structure_only": {
+      "delta_auc": 0.0001,
+      "ci_95": [
+        -0.0139,
+        0.0127
+      ],
+      "excludes_zero": false,
+      "p_raw": 0.9767
+    },
+    "highest_volume": {
+      "delta_auc": 0.0061,
+      "ci_95": [
+        -0.0125,
+        0.0236
+      ],
+      "excludes_zero": false,
+      "p_raw": 0.512
+    },
+    "random_mean_5": {
+      "delta_auc": 0.016,
+      "ci_95": [
+        -0.0013,
+        0.0326
+      ],
+      "excludes_zero": false,
+      "p_raw": 0.0713
+    },
+    "primary_p_holm": 0.0009,
+    "gate_plus_0.05_met": true
+  },
+  "H4_cost_90pct_exploratory": {
+    "target_mrr_90pct": 0.4795,
+    "min_budget_by_method": {
+      "v2_direct_dp": 78,
+      "v1_summed_dp": 78,
+      "fixed_latency_cpu": 109,
+      "uniform": 109,
+      "criticality_only": 78,
+      "structure_only": 78,
+      "highest_volume": 78,
+      "random_mean_5": 93
+    },
+    "v2_minus_fixed_ci95": [
+      -47.0,
+      16.0
+    ]
+  },
+  "direct_dvs": {
+    "api-gateway": {
+      "basic": 0.01386,
+      "medium": 0.01526,
+      "deep": 0.0185
+    },
+    "order-service": {
+      "basic": 0.0068,
+      "medium": 0.00982,
+      "deep": 0.00779
+    },
+    "restaurant-service": {
+      "basic": 0.01883,
+      "medium": 0.02399,
+      "deep": 0.02631
+    },
+    "menu-service": {
+      "basic": 0.0,
+      "medium": 0.01371,
+      "deep": 0.02126
+    },
+    "user-service": {
+      "basic": 0.0,
+      "medium": 0.01877,
+      "deep": 0.02106
+    },
+    "payment-service": {
+      "basic": 0.00162,
+      "medium": 0.01513,
+      "deep": 0.01721
+    },
+    "notification-service": {
+      "basic": 0.00017,
+      "medium": 0.01458,
+      "deep": 0.0134
+    },
+    "delivery-service": {
+      "basic": 0.01169,
+      "medium": 0.02083,
+      "deep": 0.02499
+    },
+    "rider-service": {
+      "basic": 0.00034,
+      "medium": 0.01862,
+      "deep": 0.01762
+    },
+    "analytics-service": {
+      "basic": 0.00272,
+      "medium": 0.02311,
+      "deep": 0.02066
+    },
+    "edge-router": {
+      "basic": 0.01307,
+      "medium": 0.02749,
+      "deep": 0.02491
+    },
+    "checkout-service": {
+      "basic": 0.01653,
+      "medium": 0.02153,
+      "deep": 0.01086
+    },
+    "cart-service": {
+      "basic": 0.00184,
+      "medium": 0.02139,
+      "deep": 0.0216
+    },
+    "catalogue-service": {
+      "basic": 0.01033,
+      "medium": 0.02476,
+      "deep": 0.02754
+    },
+    "shipping-service": {
+      "basic": 0.01278,
+      "medium": 0.02132,
+      "deep": 0.01871
+    },
+    "currency-service": {
+      "basic": 0.0,
+      "medium": 0.0179,
+      "deep": 0.02485
+    },
+    "recommendation-service": {
+      "basic": 0.00776,
+      "medium": 0.02291,
+      "deep": 0.01839
+    },
+    "ad-service": {
+      "basic": 0.0048,
+      "medium": 0.02278,
+      "deep": 0.02172
+    },
+    "email-service": {
+      "basic": 0.0,
+      "medium": 0.02636,
+      "deep": 0.02966
+    },
+    "queue-master": {
+      "basic": 0.0,
+      "medium": 0.02889,
+      "deep": 0.03295
+    }
+  },
+  "summed_dvs": {
+    "api-gateway": {
+      "basic": 0.0037,
+      "medium": 0.0037,
+      "deep": 0.006
+    },
+    "order-service": {
+      "basic": -0.0039,
+      "medium": -0.003,
+      "deep": -0.0027
+    },
+    "restaurant-service": {
+      "basic": -0.0006,
+      "medium": -0.0006,
+      "deep": 0.0003
+    },
+    "menu-service": {
+      "basic": 0.0,
+      "medium": 0.0014,
+      "deep": 0.0088
+    },
+    "user-service": {
+      "basic": 0.0,
+      "medium": 0.0112,
+      "deep": 0.0137
+    },
+    "payment-service": {
+      "basic": 0.0009,
+      "medium": 0.0035,
+      "deep": 0.0053
+    },
+    "notification-service": {
+      "basic": 0.0,
+      "medium": 0.0063,
+      "deep": 0.0051
+    },
+    "delivery-service": {
+      "basic": 0.0031,
+      "medium": 0.0032,
+      "deep": 0.0074
+    },
+    "rider-service": {
+      "basic": 0.0,
+      "medium": 0.0116,
+      "deep": 0.0108
+    },
+    "analytics-service": {
+      "basic": 0.0,
+      "medium": 0.0043,
+      "deep": 0.0022
+    },
+    "edge-router": {
+      "basic": 0.0087,
+      "medium": 0.0161,
+      "deep": 0.0138
+    },
+    "checkout-service": {
+      "basic": -0.0041,
+      "medium": -0.0013,
+      "deep": -0.0117
+    },
+    "cart-service": {
+      "basic": 0.0,
+      "medium": 0.0094,
+      "deep": 0.0097
+    },
+    "catalogue-service": {
+      "basic": 0.0032,
+      "medium": 0.0065,
+      "deep": 0.0092
+    },
+    "shipping-service": {
+      "basic": 0.0024,
+      "medium": 0.0067,
+      "deep": 0.0042
+    },
+    "currency-service": {
+      "basic": 0.0,
+      "medium": 0.0084,
+      "deep": 0.0153
+    },
+    "recommendation-service": {
+      "basic": -0.0001,
+      "medium": 0.0057,
+      "deep": 0.0012
+    },
+    "ad-service": {
+      "basic": 0.0031,
+      "medium": 0.0128,
+      "deep": 0.0117
+    },
+    "email-service": {
+      "basic": 0.0,
+      "medium": 0.0192,
+      "deep": 0.0225
+    },
+    "queue-master": {
+      "basic": 0.0,
+      "medium": 0.0227,
+      "deep": 0.0268
+    }
+  },
+  "plan_replay_records": [
+    {
+      "budget": 62,
+      "method": "v2_direct_dp",
+      "gain": 0.085,
+      "pred_direct": 0.0911,
+      "pred_summed": 0.06,
+      "abs_re_direct": 0.0722,
+      "abs_re_summed": 0.2942
+    },
+    {
+      "budget": 62,
+      "method": "v1_summed_dp",
+      "gain": 0.085,
+      "pred_direct": 0.0911,
+      "pred_summed": 0.06,
+      "abs_re_direct": 0.0722,
+      "abs_re_summed": 0.2942
+    },
+    {
+      "budget": 62,
+      "method": "fixed_latency_cpu",
+      "gain": 0.0736,
+      "pred_direct": 0.0612,
+      "pred_summed": 0.0219,
+      "abs_re_direct": 0.1689,
+      "abs_re_summed": 0.7025
+    },
+    {
+      "budget": 62,
+      "method": "uniform",
+      "gain": 0.0736,
+      "pred_direct": 0.0612,
+      "pred_summed": 0.0219,
+      "abs_re_direct": 0.1689,
+      "abs_re_summed": 0.7025
+    },
+    {
+      "budget": 62,
+      "method": "criticality_only",
+      "gain": 0.0736,
+      "pred_direct": 0.0612,
+      "pred_summed": 0.0219,
+      "abs_re_direct": 0.1689,
+      "abs_re_summed": 0.7025
+    },
+    {
+      "budget": 62,
+      "method": "structure_only",
+      "gain": 0.0735,
+      "pred_direct": 0.0724,
+      "pred_summed": 0.0353,
+      "abs_re_direct": 0.015,
+      "abs_re_summed": 0.5197
+    },
+    {
+      "budget": 62,
+      "method": "highest_volume",
+      "gain": 0.0846,
+      "pred_direct": 0.0799,
+      "pred_summed": 0.0466,
+      "abs_re_direct": 0.0551,
+      "abs_re_summed": 0.4491
+    },
+    {
+      "budget": 78,
+      "method": "v2_direct_dp",
+      "gain": 0.1435,
+      "pred_direct": 0.1489,
+      "pred_summed": 0.0878,
+      "abs_re_direct": 0.0378,
+      "abs_re_summed": 0.3881
+    },
+    {
+      "budget": 78,
+      "method": "v1_summed_dp",
+      "gain": 0.1435,
+      "pred_direct": 0.1489,
+      "pred_summed": 0.0878,
+      "abs_re_direct": 0.0378,
+      "abs_re_summed": 0.3881
+    },
+    {
+      "budget": 78,
+      "method": "fixed_latency_cpu",
+      "gain": 0.0077,
+      "pred_direct": 0.0078,
+      "pred_summed": 0.0068,
+      "abs_re_direct": 0.0063,
+      "abs_re_summed": 0.1189
+    },
+    {
+      "budget": 78,
+      "method": "uniform",
+      "gain": 0.0988,
+      "pred_direct": 0.0879,
+      "pred_summed": 0.0392,
+      "abs_re_direct": 0.1101,
+      "abs_re_summed": 0.6033
+    },
+    {
+      "budget": 78,
+      "method": "criticality_only",
+      "gain": 0.1452,
+      "pred_direct": 0.139,
+      "pred_summed": 0.0769,
+      "abs_re_direct": 0.0425,
+      "abs_re_summed": 0.4704
+    },
+    {
+      "budget": 78,
+      "method": "structure_only",
+      "gain": 0.1395,
+      "pred_direct": 0.1374,
+      "pred_summed": 0.0765,
+      "abs_re_direct": 0.0148,
+      "abs_re_summed": 0.4515
+    },
+    {
+      "budget": 78,
+      "method": "highest_volume",
+      "gain": 0.1118,
+      "pred_direct": 0.1067,
+      "pred_summed": 0.0663,
+      "abs_re_direct": 0.0461,
+      "abs_re_summed": 0.407
+    },
+    {
+      "budget": 93,
+      "method": "v2_direct_dp",
+      "gain": 0.1453,
+      "pred_direct": 0.1604,
+      "pred_summed": 0.0994,
+      "abs_re_direct": 0.1044,
+      "abs_re_summed": 0.3157
+    },
+    {
+      "budget": 93,
+      "method": "v1_summed_dp",
+      "gain": 0.1453,
+      "pred_direct": 0.1604,
+      "pred_summed": 0.0994,
+      "abs_re_direct": 0.1044,
+      "abs_re_summed": 0.3157
+    },
+    {
+      "budget": 93,
+      "method": "fixed_latency_cpu",
+      "gain": 0.0093,
+      "pred_direct": 0.0083,
+      "pred_summed": 0.0077,
+      "abs_re_direct": 0.1081,
+      "abs_re_summed": 0.173
+    },
+    {
+      "budget": 93,
+      "method": "uniform",
+      "gain": 0.1017,
+      "pred_direct": 0.0847,
+      "pred_summed": 0.0366,
+      "abs_re_direct": 0.1675,
+      "abs_re_summed": 0.6402
+    },
+    {
+      "budget": 93,
+      "method": "criticality_only",
+      "gain": 0.1467,
+      "pred_direct": 0.1397,
+      "pred_summed": 0.0782,
+      "abs_re_direct": 0.0475,
+      "abs_re_summed": 0.4669
+    },
+    {
+      "budget": 93,
+      "method": "structure_only",
+      "gain": 0.147,
+      "pred_direct": 0.145,
+      "pred_summed": 0.0842,
+      "abs_re_direct": 0.0134,
+      "abs_re_summed": 0.4272
+    },
+    {
+      "budget": 93,
+      "method": "highest_volume",
+      "gain": 0.1484,
+      "pred_direct": 0.1413,
+      "pred_summed": 0.0791,
+      "abs_re_direct": 0.0484,
+      "abs_re_summed": 0.4672
+    },
+    {
+      "budget": 109,
+      "method": "v2_direct_dp",
+      "gain": 0.1506,
+      "pred_direct": 0.1678,
+      "pred_summed": 0.1055,
+      "abs_re_direct": 0.1145,
+      "abs_re_summed": 0.2993
+    },
+    {
+      "budget": 109,
+      "method": "v1_summed_dp",
+      "gain": 0.1506,
+      "pred_direct": 0.1678,
+      "pred_summed": 0.1055,
+      "abs_re_direct": 0.1145,
+      "abs_re_summed": 0.2993
+    },
+    {
+      "budget": 109,
+      "method": "fixed_latency_cpu",
+      "gain": 0.1533,
+      "pred_direct": 0.1401,
+      "pred_summed": 0.0787,
+      "abs_re_direct": 0.0862,
+      "abs_re_summed": 0.4867
+    },
+    {
+      "budget": 109,
+      "method": "uniform",
+      "gain": 0.1533,
+      "pred_direct": 0.1401,
+      "pred_summed": 0.0787,
+      "abs_re_direct": 0.0862,
+      "abs_re_summed": 0.4867
+    },
+    {
+      "budget": 109,
+      "method": "criticality_only",
+      "gain": 0.1533,
+      "pred_direct": 0.1401,
+      "pred_summed": 0.0787,
+      "abs_re_direct": 0.0862,
+      "abs_re_summed": 0.4867
+    },
+    {
+      "budget": 109,
+      "method": "structure_only",
+      "gain": 0.154,
+      "pred_direct": 0.1469,
+      "pred_summed": 0.0859,
+      "abs_re_direct": 0.0462,
+      "abs_re_summed": 0.4422
+    },
+    {
+      "budget": 109,
+      "method": "highest_volume",
+      "gain": 0.1533,
+      "pred_direct": 0.1401,
+      "pred_summed": 0.0787,
+      "abs_re_direct": 0.0862,
+      "abs_re_summed": 0.4867
+    },
+    {
+      "budget": 124,
+      "method": "v2_direct_dp",
+      "gain": 0.1503,
+      "pred_direct": 0.168,
+      "pred_summed": 0.1058,
+      "abs_re_direct": 0.1183,
+      "abs_re_summed": 0.2959
+    },
+    {
+      "budget": 124,
+      "method": "v1_summed_dp",
+      "gain": 0.1503,
+      "pred_direct": 0.168,
+      "pred_summed": 0.1058,
+      "abs_re_direct": 0.1183,
+      "abs_re_summed": 0.2959
+    },
+    {
+      "budget": 124,
+      "method": "fixed_latency_cpu",
+      "gain": 0.1533,
+      "pred_direct": 0.1401,
+      "pred_summed": 0.0787,
+      "abs_re_direct": 0.0862,
+      "abs_re_summed": 0.4867
+    },
+    {
+      "budget": 124,
+      "method": "uniform",
+      "gain": 0.1584,
+      "pred_direct": 0.1534,
+      "pred_summed": 0.0918,
+      "abs_re_direct": 0.0312,
+      "abs_re_summed": 0.4203
+    },
+    {
+      "budget": 124,
+      "method": "criticality_only",
+      "gain": 0.1584,
+      "pred_direct": 0.1534,
+      "pred_summed": 0.0918,
+      "abs_re_direct": 0.0312,
+      "abs_re_summed": 0.4203
+    },
+    {
+      "budget": 124,
+      "method": "structure_only",
+      "gain": 0.1593,
+      "pred_direct": 0.1491,
+      "pred_summed": 0.0872,
+      "abs_re_direct": 0.0641,
+      "abs_re_summed": 0.4525
+    },
+    {
+      "budget": 124,
+      "method": "highest_volume",
+      "gain": 0.1533,
+      "pred_direct": 0.1401,
+      "pred_summed": 0.0787,
+      "abs_re_direct": 0.0862,
+      "abs_re_summed": 0.4867
+    }
+  ],
+  "wall_s": 1758.1
+}
