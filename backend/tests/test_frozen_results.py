@@ -1,4 +1,4 @@
-"""Verification checks on frozen V1, V2, V3 and V4 results."""
+"""Verification checks on frozen V1, V2, V3, V4 results, protocols and deviations log."""
 import json
 from pathlib import Path
 
@@ -37,3 +37,12 @@ def test_v3_and_v4_honest_outcomes():
 
     ml = json.loads((RESULTS_DIR / "E_ml_final_eval_seed4026.json").read_text())
     assert ml["verdict"] == "EXCLUDE_ML_NEGATIVE_RESULT"
+
+
+def test_protocols_and_deviations_log():
+    for fname in ("PROTOCOL_V3.md", "PROTOCOL_V3_CONFIRMATORY.md", "PROTOCOL_V4_TIGHT.md", "PROTOCOL_ML.md"):
+        assert (RESULTS_DIR / "protocols" / fname).exists()
+    log = (RESULTS_DIR / "DEVIATIONS_LOG.md").read_text()
+    assert "fixed_latency_cpu" in log
+    assert "0.5115" in log
+    assert "SEED=4026" in log
