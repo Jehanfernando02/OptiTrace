@@ -1,0 +1,363 @@
+{
+  "protocol": "PROTOCOL_ML.md",
+  "seed": 4026,
+  "frozen_model": {
+    "model": "RandomForestRegressor",
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 5,
+      "min_samples_leaf": 2
+    },
+    "mean_spearman": 0.7429,
+    "mean_rmse": 0.010738
+  },
+  "mean_spearman_ml": 0.767,
+  "mean_delta_auc_vs_lookup_20u": 0.0035,
+  "ml_pass_gate": false,
+  "verdict": "EXCLUDE_ML_NEGATIVE_RESULT",
+  "fractions": {
+    "30pct": {
+      "n_measured_services": 6,
+      "spearman_unmeasured": {
+        "frozen_ml": 0.731,
+        "lookup_table": 0.7488,
+        "structure_only": 0.3012,
+        "global_mean": 0.3273
+      },
+      "regimes": {
+        "uniform_basic_20u": {
+          "full_100pct_auc_mrr": 0.5147,
+          "auc_mrr": {
+            "frozen_ml": 0.5155,
+            "lookup_table": 0.5067,
+            "structure_only": 0.4975,
+            "global_mean": 0.5091
+          },
+          "retained_pct_of_full": {
+            "frozen_ml": 100.16,
+            "lookup_table": 98.45,
+            "structure_only": 96.66,
+            "global_mean": 98.91
+          },
+          "ml_vs_lookup": {
+            "delta_auc": 0.0089,
+            "ci_95": [
+              -0.0038,
+              0.022
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.1653,
+            "p_holm": 0.4959
+          },
+          "ml_vs_structure": {
+            "delta_auc": 0.018,
+            "ci_95": [
+              -0.0028,
+              0.0385
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.09
+          },
+          "ml_vs_global_mean": {
+            "delta_auc": 0.0064,
+            "ci_95": [
+              -0.0087,
+              0.0223
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.398
+          },
+          "ml_vs_full_100pct": {
+            "delta_auc": 0.0008,
+            "ci_95": [
+              -0.0166,
+              0.0181
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.8913
+          }
+        },
+        "primary_58u": {
+          "full_100pct_auc_mrr": 0.5175,
+          "auc_mrr": {
+            "frozen_ml": 0.5193,
+            "lookup_table": 0.5163,
+            "structure_only": 0.5153,
+            "global_mean": 0.5163
+          },
+          "retained_pct_of_full": {
+            "frozen_ml": 100.35,
+            "lookup_table": 99.77,
+            "structure_only": 99.57,
+            "global_mean": 99.77
+          },
+          "ml_vs_lookup": {
+            "delta_auc": 0.003,
+            "ci_95": [
+              -0.0095,
+              0.0148
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.5413
+          },
+          "ml_vs_structure": {
+            "delta_auc": 0.004,
+            "ci_95": [
+              -0.0064,
+              0.0144
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.418
+          },
+          "ml_vs_global_mean": {
+            "delta_auc": 0.003,
+            "ci_95": [
+              -0.0095,
+              0.0148
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.5413
+          },
+          "ml_vs_full_100pct": {
+            "delta_auc": 0.0018,
+            "ci_95": [
+              -0.0093,
+              0.0109
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.6327
+          }
+        }
+      }
+    },
+    "50pct": {
+      "n_measured_services": 10,
+      "spearman_unmeasured": {
+        "frozen_ml": 0.7694,
+        "lookup_table": 0.7933,
+        "structure_only": 0.3486,
+        "global_mean": 0.3765
+      },
+      "regimes": {
+        "uniform_basic_20u": {
+          "full_100pct_auc_mrr": 0.5147,
+          "auc_mrr": {
+            "frozen_ml": 0.5075,
+            "lookup_table": 0.5058,
+            "structure_only": 0.503,
+            "global_mean": 0.5058
+          },
+          "retained_pct_of_full": {
+            "frozen_ml": 98.6,
+            "lookup_table": 98.27,
+            "structure_only": 97.73,
+            "global_mean": 98.27
+          },
+          "ml_vs_lookup": {
+            "delta_auc": 0.0016,
+            "ci_95": [
+              -0.0068,
+              0.0101
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.726,
+            "p_holm": 1.0
+          },
+          "ml_vs_structure": {
+            "delta_auc": 0.0044,
+            "ci_95": [
+              -0.0152,
+              0.0234
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.6167
+          },
+          "ml_vs_global_mean": {
+            "delta_auc": 0.0016,
+            "ci_95": [
+              -0.0068,
+              0.0101
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.726
+          },
+          "ml_vs_full_100pct": {
+            "delta_auc": -0.0073,
+            "ci_95": [
+              -0.0244,
+              0.0099
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.4327
+          }
+        },
+        "primary_58u": {
+          "full_100pct_auc_mrr": 0.5175,
+          "auc_mrr": {
+            "frozen_ml": 0.5106,
+            "lookup_table": 0.5136,
+            "structure_only": 0.511,
+            "global_mean": 0.5136
+          },
+          "retained_pct_of_full": {
+            "frozen_ml": 98.67,
+            "lookup_table": 99.25,
+            "structure_only": 98.74,
+            "global_mean": 99.25
+          },
+          "ml_vs_lookup": {
+            "delta_auc": -0.0031,
+            "ci_95": [
+              -0.0102,
+              0.0041
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.406
+          },
+          "ml_vs_structure": {
+            "delta_auc": -0.0005,
+            "ci_95": [
+              -0.0071,
+              0.0062
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.8727
+          },
+          "ml_vs_global_mean": {
+            "delta_auc": -0.0031,
+            "ci_95": [
+              -0.0102,
+              0.0041
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.406
+          },
+          "ml_vs_full_100pct": {
+            "delta_auc": -0.0069,
+            "ci_95": [
+              -0.0167,
+              0.0012
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.1033
+          }
+        }
+      }
+    },
+    "70pct": {
+      "n_measured_services": 14,
+      "spearman_unmeasured": {
+        "frozen_ml": 0.8006,
+        "lookup_table": 0.8145,
+        "structure_only": 0.3245,
+        "global_mean": 0.3677
+      },
+      "regimes": {
+        "uniform_basic_20u": {
+          "full_100pct_auc_mrr": 0.5147,
+          "auc_mrr": {
+            "frozen_ml": 0.5165,
+            "lookup_table": 0.5165,
+            "structure_only": 0.5103,
+            "global_mean": 0.5165
+          },
+          "retained_pct_of_full": {
+            "frozen_ml": 100.35,
+            "lookup_table": 100.35,
+            "structure_only": 99.15,
+            "global_mean": 100.35
+          },
+          "ml_vs_lookup": {
+            "delta_auc": -0.0,
+            "ci_95": [
+              -0.003,
+              0.0042
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.942,
+            "p_holm": 1.0
+          },
+          "ml_vs_structure": {
+            "delta_auc": 0.0062,
+            "ci_95": [
+              -0.0145,
+              0.0252
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.5067
+          },
+          "ml_vs_global_mean": {
+            "delta_auc": -0.0,
+            "ci_95": [
+              -0.003,
+              0.0042
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.942
+          },
+          "ml_vs_full_100pct": {
+            "delta_auc": 0.0018,
+            "ci_95": [
+              -0.0143,
+              0.0173
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.7967
+          }
+        },
+        "primary_58u": {
+          "full_100pct_auc_mrr": 0.5175,
+          "auc_mrr": {
+            "frozen_ml": 0.5152,
+            "lookup_table": 0.5168,
+            "structure_only": 0.5148,
+            "global_mean": 0.5168
+          },
+          "retained_pct_of_full": {
+            "frozen_ml": 99.56,
+            "lookup_table": 99.86,
+            "structure_only": 99.48,
+            "global_mean": 99.86
+          },
+          "ml_vs_lookup": {
+            "delta_auc": -0.0016,
+            "ci_95": [
+              -0.0065,
+              0.0034
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.5273
+          },
+          "ml_vs_structure": {
+            "delta_auc": 0.0005,
+            "ci_95": [
+              -0.0076,
+              0.0082
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.9107
+          },
+          "ml_vs_global_mean": {
+            "delta_auc": -0.0016,
+            "ci_95": [
+              -0.0065,
+              0.0034
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.5273
+          },
+          "ml_vs_full_100pct": {
+            "delta_auc": -0.0023,
+            "ci_95": [
+              -0.0113,
+              0.0047
+            ],
+            "excludes_zero": false,
+            "p_raw": 0.5827
+          }
+        }
+      }
+    }
+  },
+  "wall_s": 1024.1
+}
