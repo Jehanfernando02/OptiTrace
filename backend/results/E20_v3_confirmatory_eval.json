@@ -1,0 +1,431 @@
+{
+  "protocol": "PROTOCOL_V3_CONFIRMATORY.md",
+  "seed": 3026,
+  "full_telemetry_test_mrr": 0.5482,
+  "threshold_90pct_mrr": 0.4934,
+  "stage0_edges_kept": 17,
+  "stage0_edges_total": 20,
+  "h1_gate_pass_plus_005": false,
+  "regimes": {
+    "uniform_basic_20u": {
+      "floor_cost": 20,
+      "budgets": [
+        26,
+        36,
+        49,
+        62,
+        78
+      ],
+      "methods": {
+        "v3_robust_dp": {
+          "auc_mrr": 0.4421,
+          "per_budget_mrr": {
+            "26": 0.361,
+            "36": 0.4347,
+            "49": 0.419,
+            "62": 0.4708,
+            "78": 0.4887
+          },
+          "budget_90pct": null
+        },
+        "v2_direct_dp": {
+          "auc_mrr": 0.5355,
+          "per_budget_mrr": {
+            "26": 0.3696,
+            "36": 0.55,
+            "49": 0.5543,
+            "62": 0.5557,
+            "78": 0.551
+          },
+          "budget_90pct": 36
+        },
+        "structure_only_stage0": {
+          "auc_mrr": 0.5163,
+          "per_budget_mrr": {
+            "26": 0.2891,
+            "36": 0.4976,
+            "49": 0.5618,
+            "62": 0.5568,
+            "78": 0.5378
+          },
+          "budget_90pct": 36
+        },
+        "criticality_only_stage0": {
+          "auc_mrr": 0.5145,
+          "per_budget_mrr": {
+            "26": 0.2935,
+            "36": 0.4835,
+            "49": 0.5718,
+            "62": 0.545,
+            "78": 0.5489
+          },
+          "budget_90pct": 49
+        },
+        "incident_count_only": {
+          "auc_mrr": 0.5098,
+          "per_budget_mrr": {
+            "26": 0.2829,
+            "36": 0.4704,
+            "49": 0.5631,
+            "62": 0.5523,
+            "78": 0.545
+          },
+          "budget_90pct": 49
+        },
+        "fixed_latency_cpu": {
+          "auc_mrr": 0.5098,
+          "per_budget_mrr": {
+            "26": 0.2829,
+            "36": 0.4704,
+            "49": 0.5631,
+            "62": 0.5523,
+            "78": 0.545
+          },
+          "budget_90pct": 49
+        },
+        "uniform": {
+          "auc_mrr": 0.5098,
+          "per_budget_mrr": {
+            "26": 0.2829,
+            "36": 0.4704,
+            "49": 0.5631,
+            "62": 0.5523,
+            "78": 0.545
+          },
+          "budget_90pct": 49
+        },
+        "structure_only_oracle": {
+          "auc_mrr": 0.5196,
+          "per_budget_mrr": {
+            "26": 0.3082,
+            "36": 0.4908,
+            "49": 0.5718,
+            "62": 0.5569,
+            "78": 0.5407
+          },
+          "budget_90pct": 49
+        },
+        "criticality_only_oracle": {
+          "auc_mrr": 0.5079,
+          "per_budget_mrr": {
+            "26": 0.2833,
+            "36": 0.4789,
+            "49": 0.5631,
+            "62": 0.5432,
+            "78": 0.5362
+          },
+          "budget_90pct": 49
+        }
+      },
+      "best_realistic_simple": "structure_only_stage0",
+      "h_robust_vs_best_realistic": {
+        "delta_auc": -0.0742,
+        "ci_95": [
+          -0.1335,
+          -0.0218
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.006,
+        "p_holm": 0.0094
+      },
+      "h_robust_vs_structure_oracle": {
+        "delta_auc": -0.0775,
+        "ci_95": [
+          -0.1358,
+          -0.025
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.0047,
+        "p_holm": 0.0094
+      },
+      "h_v2direct_vs_best_realistic": {
+        "delta_auc": 0.0192,
+        "ci_95": [
+          -0.0054,
+          0.0421
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.114
+      }
+    },
+    "critical_only_50u": {
+      "floor_cost": 50,
+      "budgets": [
+        55,
+        65,
+        78,
+        93,
+        109
+      ],
+      "methods": {
+        "v3_robust_dp": {
+          "auc_mrr": 0.4758,
+          "per_budget_mrr": {
+            "55": 0.3757,
+            "65": 0.4577,
+            "78": 0.4717,
+            "93": 0.5104,
+            "109": 0.5046
+          },
+          "budget_90pct": 93
+        },
+        "v2_direct_dp": {
+          "auc_mrr": 0.5275,
+          "per_budget_mrr": {
+            "55": 0.3738,
+            "65": 0.5379,
+            "78": 0.5428,
+            "93": 0.5461,
+            "109": 0.5461
+          },
+          "budget_90pct": 65
+        },
+        "structure_only_stage0": {
+          "auc_mrr": 0.5213,
+          "per_budget_mrr": {
+            "55": 0.3548,
+            "65": 0.5379,
+            "78": 0.538,
+            "93": 0.5411,
+            "109": 0.5341
+          },
+          "budget_90pct": 65
+        },
+        "criticality_only_stage0": {
+          "auc_mrr": 0.524,
+          "per_budget_mrr": {
+            "55": 0.3439,
+            "65": 0.5379,
+            "78": 0.5386,
+            "93": 0.5462,
+            "109": 0.5481
+          },
+          "budget_90pct": 65
+        },
+        "incident_count_only": {
+          "auc_mrr": 0.5212,
+          "per_budget_mrr": {
+            "55": 0.3373,
+            "65": 0.5379,
+            "78": 0.5427,
+            "93": 0.5388,
+            "109": 0.5404
+          },
+          "budget_90pct": 65
+        },
+        "fixed_latency_cpu": {
+          "auc_mrr": 0.5212,
+          "per_budget_mrr": {
+            "55": 0.3373,
+            "65": 0.5379,
+            "78": 0.5427,
+            "93": 0.5388,
+            "109": 0.5404
+          },
+          "budget_90pct": 65
+        },
+        "uniform": {
+          "auc_mrr": 0.5212,
+          "per_budget_mrr": {
+            "55": 0.3373,
+            "65": 0.5379,
+            "78": 0.5427,
+            "93": 0.5388,
+            "109": 0.5404
+          },
+          "budget_90pct": 65
+        },
+        "structure_only_oracle": {
+          "auc_mrr": 0.5209,
+          "per_budget_mrr": {
+            "55": 0.3548,
+            "65": 0.5379,
+            "78": 0.5362,
+            "93": 0.5411,
+            "109": 0.5341
+          },
+          "budget_90pct": 65
+        },
+        "criticality_only_oracle": {
+          "auc_mrr": 0.5234,
+          "per_budget_mrr": {
+            "55": 0.3439,
+            "65": 0.5379,
+            "78": 0.5362,
+            "93": 0.5462,
+            "109": 0.5481
+          },
+          "budget_90pct": 65
+        }
+      },
+      "best_realistic_simple": "criticality_only_stage0",
+      "h_robust_vs_best_realistic": {
+        "delta_auc": -0.0482,
+        "ci_95": [
+          -0.0901,
+          -0.0131
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.0047
+      },
+      "h_robust_vs_structure_oracle": {
+        "delta_auc": -0.0451,
+        "ci_95": [
+          -0.0846,
+          -0.0115
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.0053
+      },
+      "h_v2direct_vs_best_realistic": {
+        "delta_auc": 0.0035,
+        "ci_95": [
+          -0.0115,
+          0.0191
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.6807
+      }
+    },
+    "primary_58u": {
+      "floor_cost": 58,
+      "budgets": [
+        62,
+        78,
+        93,
+        109,
+        124
+      ],
+      "methods": {
+        "v3_robust_dp": {
+          "auc_mrr": 0.5212,
+          "per_budget_mrr": {
+            "62": 0.4882,
+            "78": 0.5074,
+            "93": 0.5258,
+            "109": 0.5388,
+            "124": 0.5388
+          },
+          "budget_90pct": 78
+        },
+        "v2_direct_dp": {
+          "auc_mrr": 0.5385,
+          "per_budget_mrr": {
+            "62": 0.4852,
+            "78": 0.5428,
+            "93": 0.5461,
+            "109": 0.5461,
+            "124": 0.5552
+          },
+          "budget_90pct": 78
+        },
+        "structure_only_stage0": {
+          "auc_mrr": 0.529,
+          "per_budget_mrr": {
+            "62": 0.4668,
+            "78": 0.538,
+            "93": 0.5411,
+            "109": 0.5341,
+            "124": 0.5409
+          },
+          "budget_90pct": 78
+        },
+        "criticality_only_stage0": {
+          "auc_mrr": 0.5365,
+          "per_budget_mrr": {
+            "62": 0.4747,
+            "78": 0.5386,
+            "93": 0.5462,
+            "109": 0.5481,
+            "124": 0.5539
+          },
+          "budget_90pct": 78
+        },
+        "incident_count_only": {
+          "auc_mrr": 0.5308,
+          "per_budget_mrr": {
+            "62": 0.4605,
+            "78": 0.5427,
+            "93": 0.5388,
+            "109": 0.5404,
+            "124": 0.5452
+          },
+          "budget_90pct": 78
+        },
+        "fixed_latency_cpu": {
+          "auc_mrr": 0.5308,
+          "per_budget_mrr": {
+            "62": 0.4605,
+            "78": 0.5427,
+            "93": 0.5388,
+            "109": 0.5404,
+            "124": 0.5452
+          },
+          "budget_90pct": 78
+        },
+        "uniform": {
+          "auc_mrr": 0.5092,
+          "per_budget_mrr": {
+            "62": 0.4605,
+            "78": 0.4936,
+            "93": 0.4938,
+            "109": 0.5481,
+            "124": 0.5452
+          },
+          "budget_90pct": 78
+        },
+        "structure_only_oracle": {
+          "auc_mrr": 0.5288,
+          "per_budget_mrr": {
+            "62": 0.4668,
+            "78": 0.5362,
+            "93": 0.5411,
+            "109": 0.5341,
+            "124": 0.543
+          },
+          "budget_90pct": 78
+        },
+        "criticality_only_oracle": {
+          "auc_mrr": 0.5343,
+          "per_budget_mrr": {
+            "62": 0.4668,
+            "78": 0.5362,
+            "93": 0.5462,
+            "109": 0.5481,
+            "124": 0.5491
+          },
+          "budget_90pct": 78
+        }
+      },
+      "best_realistic_simple": "criticality_only_stage0",
+      "h_robust_vs_best_realistic": {
+        "delta_auc": -0.0153,
+        "ci_95": [
+          -0.0419,
+          0.0083
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.2353
+      },
+      "h_robust_vs_structure_oracle": {
+        "delta_auc": -0.0076,
+        "ci_95": [
+          -0.0321,
+          0.015
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.5507
+      },
+      "h_v2direct_vs_best_realistic": {
+        "delta_auc": 0.002,
+        "ci_95": [
+          -0.0155,
+          0.0198
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.8287
+      }
+    }
+  },
+  "wall_s": 1071.8
+}
