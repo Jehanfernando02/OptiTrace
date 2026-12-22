@@ -1,0 +1,126 @@
+{
+  "26": {
+    "mrrs": {
+      "v2_direct_dp": 0.3696,
+      "structure_only_stage0": 0.2891,
+      "structure_only_oracle": 0.3082,
+      "criticality_only_stage0": 0.2935,
+      "incident_count_only": 0.2829,
+      "fixed_latency_cpu": 0.2829
+    },
+    "v2_direct_dp_vs": {
+      "structure_only_stage0": {
+        "delta_mrr": 0.0805,
+        "ci_95": [
+          -0.0053,
+          0.1658
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.0667,
+        "p_holm": 0.2065
+      },
+      "structure_only_oracle": {
+        "delta_mrr": 0.0614,
+        "ci_95": [
+          -0.0146,
+          0.136
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.108,
+        "p_holm": 0.216
+      },
+      "criticality_only_stage0": {
+        "delta_mrr": 0.0761,
+        "ci_95": [
+          -0.0173,
+          0.1745
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.1227,
+        "p_holm": 0.216
+      },
+      "incident_count_only": {
+        "delta_mrr": 0.0867,
+        "ci_95": [
+          0.0027,
+          0.1745
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.0413,
+        "p_holm": 0.2065
+      },
+      "fixed_latency_cpu": {
+        "delta_mrr": 0.0867,
+        "ci_95": [
+          0.0027,
+          0.1745
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.0413,
+        "p_holm": 0.2065
+      }
+    }
+  },
+  "36": {
+    "mrrs": {
+      "v2_direct_dp": 0.55,
+      "structure_only_stage0": 0.4976,
+      "structure_only_oracle": 0.4908,
+      "criticality_only_stage0": 0.4835,
+      "incident_count_only": 0.4704,
+      "fixed_latency_cpu": 0.4704
+    },
+    "v2_direct_dp_vs": {
+      "structure_only_stage0": {
+        "delta_mrr": 0.0524,
+        "ci_95": [
+          -0.0092,
+          0.1163
+        ],
+        "excludes_zero": false,
+        "p_raw": 0.0987,
+        "p_holm": 0.0987
+      },
+      "structure_only_oracle": {
+        "delta_mrr": 0.0592,
+        "ci_95": [
+          0.0082,
+          0.1154
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.02,
+        "p_holm": 0.09
+      },
+      "criticality_only_stage0": {
+        "delta_mrr": 0.0666,
+        "ci_95": [
+          0.0057,
+          0.1293
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.0313,
+        "p_holm": 0.09
+      },
+      "incident_count_only": {
+        "delta_mrr": 0.0797,
+        "ci_95": [
+          0.016,
+          0.1453
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.018,
+        "p_holm": 0.09
+      },
+      "fixed_latency_cpu": {
+        "delta_mrr": 0.0797,
+        "ci_95": [
+          0.016,
+          0.1453
+        ],
+        "excludes_zero": true,
+        "p_raw": 0.018,
+        "p_holm": 0.09
+      }
+    }
+  }
+}
