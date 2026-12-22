@@ -1,0 +1,384 @@
+{
+  "protocol": "PROTOCOL_ML.md",
+  "data_scope": "SEED=2026 repeats 1-3 ONLY (300 cases); repeats 4-6 & SEED=3026 untouched",
+  "n_cells": 300,
+  "baselines": {
+    "lookup_table": {
+      "mean_spearman": 0.7508,
+      "mean_rmse": 0.010963
+    },
+    "structure_only": {
+      "mean_spearman": 0.3029,
+      "mean_rmse": 0.018777
+    },
+    "global_mean": {
+      "mean_spearman": 0.3089,
+      "mean_rmse": 0.017649
+    }
+  },
+  "frozen_model": {
+    "model": "RandomForestRegressor",
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 5,
+      "min_samples_leaf": 2
+    },
+    "mean_spearman": 0.7429,
+    "mean_rmse": 0.010738
+  },
+  "all_candidates_ranked": [
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.7429,
+      "mean_rmse": 0.010738
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.741,
+      "mean_rmse": 0.01075
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7409,
+      "mean_rmse": 0.011297
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.7375,
+      "mean_rmse": 0.011238
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7351,
+      "mean_rmse": 0.011301
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.735,
+      "mean_rmse": 0.011238
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7318,
+      "mean_rmse": 0.011056
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7296,
+      "mean_rmse": 0.011345
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7283,
+      "mean_rmse": 0.01107
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.726,
+      "mean_rmse": 0.011348
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.7251,
+      "mean_rmse": 0.011196
+    },
+    {
+      "model": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.7214,
+      "mean_rmse": 0.011254
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.7195,
+      "mean_rmse": 0.011606
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.7186,
+      "mean_rmse": 0.011616
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7184,
+      "mean_rmse": 0.011549
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7139,
+      "mean_rmse": 0.011557
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7126,
+      "mean_rmse": 0.011031
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.7104,
+      "mean_rmse": 0.01106
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 50,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "mean_spearman": 0.7046,
+      "mean_rmse": 0.01165
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1
+      },
+      "mean_spearman": 0.701,
+      "mean_rmse": 0.012305
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 50,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      },
+      "mean_spearman": 0.6998,
+      "mean_rmse": 0.012661
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 100,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "mean_spearman": 0.6982,
+      "mean_rmse": 0.011759
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 50,
+        "max_depth": 2,
+        "learning_rate": 0.1
+      },
+      "mean_spearman": 0.6978,
+      "mean_rmse": 0.012204
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 50,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "mean_spearman": 0.6965,
+      "mean_rmse": 0.011738
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 100,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      },
+      "mean_spearman": 0.6937,
+      "mean_rmse": 0.012105
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "params": {
+        "max_iter": 100,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "mean_spearman": 0.6914,
+      "mean_rmse": 0.012115
+    },
+    {
+      "model": "Ridge",
+      "params": {
+        "alpha": 10.0
+      },
+      "mean_spearman": 0.6742,
+      "mean_rmse": 0.013598
+    },
+    {
+      "model": "Ridge",
+      "params": {
+        "alpha": 100.0
+      },
+      "mean_spearman": 0.672,
+      "mean_rmse": 0.015747
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.6708,
+      "mean_rmse": 0.01303
+    },
+    {
+      "model": "Ridge",
+      "params": {
+        "alpha": 0.1
+      },
+      "mean_spearman": 0.6698,
+      "mean_rmse": 0.014004
+    },
+    {
+      "model": "Ridge",
+      "params": {
+        "alpha": 1.0
+      },
+      "mean_spearman": 0.6697,
+      "mean_rmse": 0.013894
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.6692,
+      "mean_rmse": 0.013048
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.668,
+      "mean_rmse": 0.012703
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "min_samples_leaf": 2
+      },
+      "mean_spearman": 0.6671,
+      "mean_rmse": 0.012706
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.6659,
+      "mean_rmse": 0.012661
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "min_samples_leaf": 5
+      },
+      "mean_spearman": 0.6659,
+      "mean_rmse": 0.012662
+    }
+  ],
+  "wall_s": 466.8
+}
